@@ -4054,6 +4054,7 @@ img.u-pull-left {
  * ------------------------------------------------------------------- */
 .modal-popup {
     max-width        : 680px;
+    max-height       : 90vh;
     background-color : white;
     font-size        : calc(var(--text-size) * 0.9447);
     line-height      : var(--vspace-0_875);
@@ -4062,7 +4063,12 @@ img.u-pull-left {
     position         : relative;
 }
 
-.modal-popup img {
+.modal-popup img,
+.modal-popup video {
+    display       : block;
+    width         : 100%;
+    max-height    : 55vh;
+    object-fit    : cover;
     margin-bottom : var(--vspace-0_75);
 }
 
