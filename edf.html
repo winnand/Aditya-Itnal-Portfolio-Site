@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Electric Ducted Fan Rotor - Build Journal | Aditya Itnal</title>
+  <meta name="description" content="Build journal for an electric ducted fan (EDF) rotor designed for the Purdue Aerial Robotics Team: MATLAB velocity triangles, an Onshape blade model, and Ansys Fluent CFD.">
+  <meta name="author" content="Aditya Itnal">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Electric Ducted Fan Rotor - Build Journal | Aditya Itnal">
+  <meta property="og:description" content="Build journal for an electric ducted fan (EDF) rotor designed for the Purdue Aerial Robotics Team: MATLAB velocity triangles, an Onshape blade model, and Ansys Fluent CFD.">
+  <meta property="og:image" content="https://adityaitnal.com/images/edf/EDF-Rotor-Render.png">
+  <meta property="og:url" content="https://adityaitnal.com/edf">
+  <meta property="og:site_name" content="Aditya Itnal">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://adityaitnal.com/edf">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="css/vendor.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body id="top" class="winnand-tkl-page">
+  <div id="preloader">
+    <div id="loader"></div>
+  </div>
+
+  <div id="page" class="s-pagewrap">
+    <header class="s-header">
+      <div class="row s-header__inner">
+        <div class="s-header__block">
+          <div class="s-header__logo">
+            <a class="logo" href="index.html">
+              <img src="images/logo.svg" alt="Homepage">
+            </a>
+          </div>
+          <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+        </div>
+
+        <nav class="s-header__nav">
+          <ul class="s-header__menu-links">
+            <li><a href="index.html#intro">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+          </ul>
+
+          <ul class="s-header__social">
+            <li>
+              <a href="https://github.com/winnand" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610-.546-1.387-1.333-1.756-1.333-1.756-1.090-.745.083-.729.083-.729 1.205.084 1.840 1.237 1.840 1.237 1.070 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.300 1.230a11.500 11.500 0 0 1 6 0c2.292-1.552 3.300-1.230 3.300-1.230.653 1.652.242 2.873.118 3.176.770.840 1.235 1.911 1.235 3.221 0 4.610-2.804 5.625-5.475 5.921.430.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <span class="u-screen-reader-text">GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/aditya-itnal" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
+                <span class="u-screen-reader-text">LinkedIn</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="s-about">
+      <div class="row">
+        <div class="column">
+        <h1 class="s-intro__content-name text-display-1 text-color-1">Electric Ducted Fan Rotor - Build Journal</h1>
+        <p>An electric ducted fan (EDF) rotor I designed for the Purdue Aerial Robotics Team (PART). I worked out the
+          blade angles from velocity triangles in MATLAB, modeled the blade in Onshape, and simulated the rotor in Ansys
+          Fluent.</p>
+
+        <h2 class="text-color-1">Velocity Triangles in MATLAB</h2>
+        <p>A fan blade sees a different flow at every radius. The blade speed increases from hub to tip, while the axial
+          velocity through the duct stays roughly the same. So the angle the air meets the blade changes along the span,
+          and the blade has to twist to match it.</p>
+        <p>I wrote a MATLAB script that splits the blade into radial stations from hub to tip. At each station, it
+          builds the inlet and outlet velocity triangles from the axial velocity, the blade speed, and the swirl the
+          rotor needs to add. From those triangles, it calculates the inlet and outlet flow angles, which set the blade
+          angles and twist for that section.</p>
+
+        <h2 class="text-color-1">Blade Sections</h2>
+        <p>Using the angles from MATLAB, I made an airfoil section at each radial station. Stacking them shows how the
+          blade twists from a steep angle at the hub to a flatter one at the tip, where the blade moves fastest.<br>
+          <img loading="lazy" src="images/edf/EDF-Blade-Sections.png" alt="Stacked airfoil sections of the EDF blade, twisting from hub to tip">
+        </p>
+
+        <h2 class="text-color-1">Lofting the Blade in Onshape</h2>
+        <p>I imported the sections into Onshape and lofted through them to make a single smooth blade. I modeled it on a
+          wedge of the hub, so one blade and its slice of the hub form a repeating unit.<br>
+          <img loading="lazy" src="images/edf/EDF-Blade-Passage.png" alt="Onshape model of a single lofted EDF blade on a wedge of the hub">
+        </p>
+
+        <h2 class="text-color-1">Full Rotor</h2>
+        <p>I patterned the blade around the hub to make the full rotor.<br>
+          <img loading="lazy" src="images/edf/EDF-Rotor-Render.png" alt="Onshape model of the full electric ducted fan rotor">
+        </p>
+
+        <h2 class="text-color-1">CFD Domain</h2>
+        <p>To simulate the rotor in Ansys Fluent, I built the fluid domain around it. The rotor sits inside its own
+          region, which can rotate with the blades, and that region sits inside a larger stationary domain so the inlet
+          and outlet are far enough away not to affect the flow around the blades.<br>
+          <img loading="lazy" src="images/edf/EDF-Rotor-Domain.png" alt="Rotor region of the CFD domain enclosing the blade">
+        </p>
+        <p>Here is a section view of the domain, with the rotor region in red inside the outer air domain:<br>
+          <img loading="lazy" src="images/edf/EDF-CFD-Domain.png" alt="Section view of the CFD domain: rotor region inside the larger air domain">
+        </p>
+
+        <h2 class="text-color-1">Simulation in Ansys Fluent</h2>
+        <p>With the domain meshed, I set up the simulation in Ansys Fluent, with the rotor region spinning at the design
+          speed. The simulation lets me check the rotor's thrust and torque against what the velocity triangles
+          predicted, and see where the flow separates or loses energy so I can improve the blade.</p>
+        <p>For a similar propeller CFD project, see my <a href="index.html#projects">amphibious drone propeller</a> work.
+          My other build journals are the <a href="winnandTKL.html">Winnand TKL keyboard</a> and the
+          <a href="simpit.html">Winnand Simpit</a>.</p>
+      </div>
+    </div>
+    </main>
+    <div class="ss-go-top">
+      <a class="smoothscroll" title="Back to Top" href="#top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M6 4h12v2H6zm5 10v6h2v-6h5l-6-6-6 6z"></path></svg>
+      </a>
+    </div>
+  </div>
+  <script src="js/plugins.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
