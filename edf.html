@@ -101,13 +101,19 @@
           <img loading="lazy" src="images/edf/EDF-Rotor-Render.png" alt="Onshape model of the full electric ducted fan rotor">
         </p>
 
+        <h2 class="text-color-1">Manufacturing: From Carbon Fiber Molds to Injection Molding</h2>
+        <p>Our first plan was to make the blades out of carbon fiber, so I designed a two-part mold to form the blade.
+          The mold halves bolt together around the blade cavity.<br>
+          <img loading="lazy" src="images/edf/EDF-Blade-Mold.png" alt="Two-part bolted mold designed for forming a carbon fiber EDF blade">
+        </p>
+        <p>We later pivoted away from carbon fiber layups and decided to injection mold the rotor out of carbon fiber
+          reinforced nylon instead.</p>
+
         <h2 class="text-color-1">CFD Domain</h2>
         <p>To simulate the rotor in Ansys Fluent, I built the fluid domain around it. The rotor sits inside its own
           region, which can rotate with the blades, and that region sits inside a larger stationary domain so the inlet
-          and outlet are far enough away not to affect the flow around the blades.<br>
-          <img loading="lazy" src="images/edf/EDF-Rotor-Domain.png" alt="Rotor region of the CFD domain enclosing the blade">
-        </p>
-        <p>Here is a section view of the domain, with the rotor region in red inside the outer air domain:<br>
+          and outlet are far enough away not to affect the flow around the blades. Here is a section view of the domain,
+          with the rotor region in red inside the outer air domain:<br>
           <img loading="lazy" src="images/edf/EDF-CFD-Domain.png" alt="Section view of the CFD domain: rotor region inside the larger air domain">
         </p>
 
