@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 
 <head>
   <meta charset="utf-8" />
@@ -17,19 +17,16 @@
   <link rel="canonical" href="https://adityaitnal.com/simpit">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
-  <script>
-    document.documentElement.classList.remove('no-js');
-    document.documentElement.classList.add('js');
-  </script>
-  <link rel="stylesheet" href="css/vendor.css" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
   <link rel="manifest" href="site.webmanifest">
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 </head>
 
 <body id="top" class="winnand-tkl-page">
-  <div id="preloader">
-    <div id="loader"></div>
-  </div>
+<a class="skip-link u-screen-reader-text" href="#main-content">Skip to content</a>
 
   <div id="page" class="s-pagewrap">
     <header class="s-header">
@@ -37,13 +34,13 @@
         <div class="s-header__block">
           <div class="s-header__logo">
             <a class="logo" href="index.html">
-              <img src="images/logo.svg" alt="Homepage">
+              <img src="images/logo.svg" alt="Homepage" width="48" height="48">
             </a>
           </div>
-          <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+          <button type="button" class="s-header__menu-toggle" aria-expanded="false" aria-controls="header-nav"><span>Menu</span></button>
         </div>
 
-        <nav class="s-header__nav">
+        <nav id="header-nav" class="s-header__nav" aria-label="Primary">
           <ul class="s-header__menu-links">
             <li><a href="index.html#intro">Home</a></li>
             <li><a href="index.html#projects">Projects</a></li>
@@ -52,13 +49,13 @@
           <ul class="s-header__social">
             <li>
               <a href="https://github.com/winnand" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610-.546-1.387-1.333-1.756-1.333-1.756-1.090-.745.083-.729.083-.729 1.205.084 1.840 1.237 1.840 1.237 1.070 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.300 1.230a11.500 11.500 0 0 1 6 0c2.292-1.552 3.300-1.230 3.300-1.230.653 1.652.242 2.873.118 3.176.770.840 1.235 1.911 1.235 3.221 0 4.610-2.804 5.625-5.475 5.921.430.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610-.546-1.387-1.333-1.756-1.333-1.756-1.090-.745.083-.729.083-.729 1.205.084 1.840 1.237 1.840 1.237 1.070 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.300 1.230a11.500 11.500 0 0 1 6 0c2.292-1.552 3.300-1.230 3.300-1.230.653 1.652.242 2.873.118 3.176.770.840 1.235 1.911 1.235 3.221 0 4.610-2.804 5.625-5.475 5.921.430.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                 <span class="u-screen-reader-text">GitHub</span>
               </a>
             </li>
             <li>
               <a href="https://www.linkedin.com/in/aditya-itnal" target="_blank" rel="noopener noreferrer">
-                <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
                 <span class="u-screen-reader-text">LinkedIn</span>
               </a>
             </li>
@@ -67,7 +64,7 @@
       </div>
     </header>
 
-    <main class="s-about">
+    <main id="main-content" class="s-about">
       <div class="row">
         <div class="column">
         <h1 class="s-intro__content-name text-display-1 text-color-1">Winnand Simpit - Build Journal</h1>
@@ -85,7 +82,7 @@
           <li>F/A-18 styling</li>
         </ul>
         <p>I found a model for an F/A-18 joystick, from which I got some components I needed:<br>
-          <img loading="lazy" src="images/simpit/BOM-Stick-Components.png" alt="F/A-18 joystick grip model used as the starting point for the component list">
+          <picture><source srcset="images/simpit/BOM-Stick-Components.webp" type="image/webp"><img src="images/simpit/BOM-Stick-Components.png" alt="F/A-18 joystick grip model used as the starting point for the component list" width="780" height="599" loading="lazy" decoding="async"></picture>
         </p>
         <p>I then added a few components I knew I would need, like magnets, a Teensy 4.1, and Hall effect sensors. I
           searched for these items on Amazon initially, but I found out that AliExpress sells a lot of these DIY-centric
@@ -98,30 +95,30 @@
           it being just a faceted solid. I figured out how the gimbal worked and got the stick-gimbal adaptor to fit into
           the gimbal to see how I would use it. A problem I had is that the gimbal used weird sensors which I wasn't
           using, so I had to find a way to adapt it to the sensors I'm using.<br>
-          <img loading="lazy" src="images/simpit/Gimbal-Stick-Adaptor.png" alt="Stick-to-gimbal adaptor fitted into the gimbal model"><br>
-          <img loading="lazy" src="images/simpit/Gimbal-Assembly.png" alt="Joystick gimbal assembly in Fusion 360">
+          <picture><source srcset="images/simpit/Gimbal-Stick-Adaptor.webp" type="image/webp"><img src="images/simpit/Gimbal-Stick-Adaptor.png" alt="Stick-to-gimbal adaptor fitted into the gimbal model" width="759" height="540" loading="lazy" decoding="async"></picture><br>
+          <picture><source srcset="images/simpit/Gimbal-Assembly.webp" type="image/webp"><img src="images/simpit/Gimbal-Assembly.png" alt="Joystick gimbal assembly in Fusion 360" width="892" height="534" loading="lazy" decoding="async"></picture>
         </p>
 
         <h2 class="text-color-1">1/9/2026 - More CAD</h2>
         <p><em>Time spent: 7.0h</em></p>
         <p>I wanted to see how the joystick would work when it was done, so I made some joints and tangent relationships
           in Fusion to simulate the mechanism:<br>
-          <img loading="lazy" src="images/simpit/Joystick-Joints.png" alt="Fusion 360 joints simulating the joystick gimbal motion">
+          <picture><source srcset="images/simpit/Joystick-Joints.webp" type="image/webp"><img src="images/simpit/Joystick-Joints.png" alt="Fusion 360 joints simulating the joystick gimbal motion" width="622" height="523" loading="lazy" decoding="async"></picture>
         </p>
         <p>After that, I started to work on the case that would hold the gimbal. I tracked down the dimensions of the
           Blue Pill board that I would use and made a space for it:<br>
-          <img loading="lazy" src="images/simpit/Case-BluePill.png" alt="Joystick case with mounting space for the Blue Pill board">
+          <picture><source srcset="images/simpit/Case-BluePill.webp" type="image/webp"><img src="images/simpit/Case-BluePill.png" alt="Joystick case with mounting space for the Blue Pill board" width="531" height="408" loading="lazy" decoding="async"></picture>
         </p>
         <p>Also, I decided to use Ethernet breakout boards and cables from AliExpress to connect the throttle and rudder
           pedals. I made studs to locate the board and holes for the port. After that, I made extrusions on the edges to
           mount the bottom cap / table clamp mounts. Then, I made cutouts of the nuts and space to insert them so that
           the bottom can be secure.<br>
-          <img loading="lazy" src="images/simpit/Case-Ethernet-Nuts.png" alt="Joystick case with Ethernet port opening, board studs, and captive nut cutouts">
+          <picture><source srcset="images/simpit/Case-Ethernet-Nuts.webp" type="image/webp"><img src="images/simpit/Case-Ethernet-Nuts.png" alt="Joystick case with Ethernet port opening, board studs, and captive nut cutouts" width="661" height="465" loading="lazy" decoding="async"></picture>
         </p>
         <p>I also made a little progress on the rudder pedals. I found the Taumelscheibe rudder pedals on
           <a href="https://www.thingiverse.com/thing:3475445" target="_blank" rel="noopener noreferrer">Thingiverse</a>
           and decided to make my own mechanism, but use his pedals because they were adjustable and looked cool:<br>
-          <img loading="lazy" src="images/simpit/Rudder-Pedals-Initial.png" alt="Adjustable rudder pedals imported from Thingiverse">
+          <picture><source srcset="images/simpit/Rudder-Pedals-Initial.webp" type="image/webp"><img src="images/simpit/Rudder-Pedals-Initial.png" alt="Adjustable rudder pedals imported from Thingiverse" width="1024" height="768" loading="lazy" decoding="async"></picture>
         </p>
         <p>I also explored generative design and evaluated whether it would work in my project.</p>
 
@@ -130,23 +127,23 @@
         <p>After finishing part of the joystick from the last journal, I had to finish the rest of the case. For the
           bottom, I made the bottom plate have dovetails to clamp to my table. I found a model online for the C-clamp,
           and modified it to have dovetails and support for them.<br>
-          <img loading="lazy" src="images/simpit/Case-Bottom-Clamp.png" alt="Joystick bottom plate with dovetail C-clamp table mount">
+          <picture><source srcset="images/simpit/Case-Bottom-Clamp.webp" type="image/webp"><img src="images/simpit/Case-Bottom-Clamp.png" alt="Joystick bottom plate with dovetail C-clamp table mount" width="341" height="322" loading="lazy" decoding="async"></picture>
         </p>
         <p>I then looked for 3D models for the throttle on the OpenHornet project, but eventually found a Fusion 360
           file for the F/A-18 throttle, and used that.</p>
 
         <h2 class="text-color-1">2/11/2026 - Completed the CAD of the Throttle</h2>
         <p><em>Time spent: 6.0h</em></p>
-        <p><img loading="lazy" src="images/simpit/Throttle-Overview.png" alt="Completed F/A-18 style throttle CAD model"></p>
+        <p><picture><source srcset="images/simpit/Throttle-Overview.webp" type="image/webp"><img src="images/simpit/Throttle-Overview.png" alt="Completed F/A-18 style throttle CAD model" width="327" height="430" loading="lazy" decoding="async"></picture></p>
         <p>I completed the CAD for the throttle. I took the handle from the Flight Sim Throttle by Tacticaltactics on
           Thingiverse, and designed the rest. I was considering using the RC damper on the original design for friction,
           but I decided to use O-rings instead. They go around the bearings and should provide a smooth friction. I also
           used the same bearing mounts, magnet holders, and Hall effect sensor mounts from the joystick. I made it screw
           together with M5 nuts and screws.<br>
-          <img loading="lazy" src="images/simpit/Throttle-Bearings.png" alt="Throttle internals with bearing mounts, O-ring friction, and Hall effect sensor mount">
+          <picture><source srcset="images/simpit/Throttle-Bearings.webp" type="image/webp"><img src="images/simpit/Throttle-Bearings.png" alt="Throttle internals with bearing mounts, O-ring friction, and Hall effect sensor mount" width="412" height="384" loading="lazy" decoding="async"></picture>
         </p>
         <p>I also designed in the hole for the Ethernet jack using the same sketch from the joystick:<br>
-          <img loading="lazy" src="images/simpit/Throttle-Ethernet.png" alt="Ethernet jack opening in the throttle base">
+          <picture><source srcset="images/simpit/Throttle-Ethernet.webp" type="image/webp"><img src="images/simpit/Throttle-Ethernet.png" alt="Ethernet jack opening in the throttle base" width="412" height="384" loading="lazy" decoding="async"></picture>
         </p>
         <p>My next steps are to design the rudder pedals and update the BOM with more bearings and screws.</p>
 
@@ -155,35 +152,35 @@
         <p>When I was looking for some rudder designs, I came across Taumelscheibe's Einheitspedals, which he reverse
           engineered from a German plane. I liked that design, so I decided to use those pedals in my design. I imported
           them into Fusion using the archive file, and started working from there.<br>
-          <img loading="lazy" src="images/simpit/Rudder-Einheitspedals.png" alt="Einheitspedals rudder pedals imported into Fusion 360">
+          <picture><source srcset="images/simpit/Rudder-Einheitspedals.webp" type="image/webp"><img src="images/simpit/Rudder-Einheitspedals.png" alt="Einheitspedals rudder pedals imported into Fusion 360" width="632" height="583" loading="lazy" decoding="async"></picture>
         </p>
         <p>The first thing I did was make a platform for the pedals to rest and pivot upon. I also made it so I would
           have a brakes axis for the pedals using a magnet and Hall effect sensor. I made an offshoot of the platform to
           hold the sensor, and used some sketches to align the magnet holder on the pedal to the sensor on the platform,
           and I did some SOH CAH TOA to find out how far away from the pivot the magnet should be to get 5mm of travel.<br>
-          <img loading="lazy" src="images/simpit/Rudder-Brake-Sensor.png" alt="Pedal platform with toe brake magnet holder aligned to a Hall effect sensor">
+          <picture><source srcset="images/simpit/Rudder-Brake-Sensor.webp" type="image/webp"><img src="images/simpit/Rudder-Brake-Sensor.png" alt="Pedal platform with toe brake magnet holder aligned to a Hall effect sensor" width="777" height="553" loading="lazy" decoding="async"></picture>
         </p>
         <p>Next, I put a structure in the middle which would hold the arms. For the arms, I wanted to use generative
           design. I wanted the cool fluted design that's typically associated with that, but I only got a curved member.
           To make Fusion generate the design, I had to set preserve geometry, avoid geometry, goals, loads, and
           manufacturing constraints. I then sent off the job to the cloud. I did this process several times to get to
           the final set of arms seen in my design.<br>
-          <img loading="lazy" src="images/simpit/Rudder-Generative-Arms.png" alt="Rudder arms created with Fusion 360 generative design">
+          <picture><source srcset="images/simpit/Rudder-Generative-Arms.webp" type="image/webp"><img src="images/simpit/Rudder-Generative-Arms.png" alt="Rudder arms created with Fusion 360 generative design" width="722" height="350" loading="lazy" decoding="async"></picture>
         </p>
         <p>I then worked on the middle portion. I made the bearing holders and inserted the bearings' CAD from
           McMaster-Carr in Fusion. I designed the sensor holder using the CAD from the other parts. I made it so there
           were two opposing magnets that come closer or farther to the sensor for sensing the rudder axis.<br>
-          <img loading="lazy" src="images/simpit/Rudder-Center-Sensor.png" alt="Rudder center pivot with bearing holders and opposing-magnet Hall sensor">
+          <picture><source srcset="images/simpit/Rudder-Center-Sensor.webp" type="image/webp"><img src="images/simpit/Rudder-Center-Sensor.png" alt="Rudder center pivot with bearing holders and opposing-magnet Hall sensor" width="733" height="482" loading="lazy" decoding="async"></picture>
         </p>
         <p>Here is a final render:<br>
-          <img loading="lazy" src="images/simpit/Rudder-Final-Render.png" alt="Final render of the rudder pedals">
+          <picture><source srcset="images/simpit/Rudder-Final-Render.webp" type="image/webp"><img src="images/simpit/Rudder-Final-Render.png" alt="Final render of the rudder pedals" width="685" height="613" loading="lazy" decoding="async"></picture>
         </p>
 
         <h2 class="text-color-1">3/5/2026 - Full CAD Model and Finished BOM</h2>
         <p><em>Time spent: 3.0h</em></p>
         <p>I wanted to visualize how the final model would look, so I inserted all the modules and created a desk. I
           moved the modules to their respective places and made a render of it.<br>
-          <img loading="lazy" src="images/simpit/Full-Desk-Render.png" alt="Render of the full simpit with joystick, throttle, and rudder pedals on a desk">
+          <picture><source srcset="images/simpit/Full-Desk-Render.webp" type="image/webp"><img src="images/simpit/Full-Desk-Render.png" alt="Render of the full simpit with joystick, throttle, and rudder pedals on a desk" width="918" height="584" loading="lazy" decoding="async"></picture>
         </p>
         <p>Until now, the BOM was based on the work I'd done on the joystick and the grip. I updated it to include the
           limit switches in TheSimNet's trigger module. I also realized that I needed a lot more bearings, especially the
@@ -203,9 +200,9 @@
           decided how I would use the 8 wires in each module. I learned how to connect shift registers and ADCs to the
           microcontroller, and how to use the schematic maker in Fusion. I also had to import some components from a
           website into Fusion so I could put them in the schematics. Here are the images of the schematics:<br>
-          <img loading="lazy" src="images/simpit/Schematic-Joystick.png" alt="Joystick schematic: microcontroller, three 74HC165 shift registers for buttons and hats, and Hall sensors"><br>
-          <img loading="lazy" src="images/simpit/Schematic-Rudder.png" alt="Rudder schematic: left brake, right brake, and center Hall sensors wired to an Ethernet jack"><br>
-          <img loading="lazy" src="images/simpit/Schematic-Throttle.png" alt="Throttle schematic: ADS1115 ADC, thumb joystick, Hall sensors, and shift registers wired to an Ethernet jack">
+          <picture><source srcset="images/simpit/Schematic-Joystick.webp" type="image/webp"><img src="images/simpit/Schematic-Joystick.png" alt="Joystick schematic: microcontroller, three 74HC165 shift registers for buttons and hats, and Hall sensors" width="835" height="742" loading="lazy" decoding="async"></picture><br>
+          <picture><source srcset="images/simpit/Schematic-Rudder.webp" type="image/webp"><img src="images/simpit/Schematic-Rudder.png" alt="Rudder schematic: left brake, right brake, and center Hall sensors wired to an Ethernet jack" width="493" height="558" loading="lazy" decoding="async"></picture><br>
+          <picture><source srcset="images/simpit/Schematic-Throttle.webp" type="image/webp"><img src="images/simpit/Schematic-Throttle.png" alt="Throttle schematic: ADS1115 ADC, thumb joystick, Hall sensors, and shift registers wired to an Ethernet jack" width="1306" height="584" loading="lazy" decoding="async"></picture>
         </p>
         <p>After this, I just need to finish the README and add all the items to my AliExpress cart, then I will be able
           to submit.</p>
@@ -213,13 +210,12 @@
     </div>
     </main>
     <div class="ss-go-top">
-      <a class="smoothscroll" title="Back to Top" href="#top">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M6 4h12v2H6zm5 10v6h2v-6h5l-6-6-6 6z"></path></svg>
+      <a href="#top"><span class="u-screen-reader-text">Back to Top</span>
+        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M6 4h12v2H6zm5 10v6h2v-6h5l-6-6-6 6z"></path></svg>
       </a>
     </div>
   </div>
-  <script src="js/plugins.js"></script>
-  <script src="js/main.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 
 </html>

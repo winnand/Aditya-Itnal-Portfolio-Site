@@ -27,7 +27,6 @@
  *      ## additional typography & helper classes
  *      ## lists
  *      ## spacing
- * # PRELOADER
  *      ## page loaded
  * # FORM
  *      ## style placeholder text
@@ -44,7 +43,6 @@
  *      ## media classes
  *      ## section header
  *      ## list block
- *      ## swiper overrides
  * # PAGE WRAP
  * # SITE HEADER
  *      ## logo
@@ -84,7 +82,6 @@
 /* ------------------------------------------------------------------- 
  * ## fonts 
  * ------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap");
 
 :root {
     --font-1    : "Inter", sans-serif;
@@ -182,15 +179,12 @@
     --color-btn-stroke-hover       : var(--color-gray-19);
     --color-btn-stroke-hover-text  : var(--color-white);
 
-    /* preloader
-     */
-    --color-preloader-bg           : var(--color-gray-19);
     --color-loader                 : white;
     --color-loader-light           : rgba(255, 255, 255, 0.1);
 
     /* others
      */
-    --color-body                   : --color-gray-18;
+    --color-body                   : var(--color-gray-18);
     --color-border                 : rgba(0, 0, 0, .08);
     --border-radius                : 3px;
 }
@@ -1545,7 +1539,7 @@ figure {
     margin-right : 0;
 }
 
-figure img+figcaption {
+figure :is(img, picture)+figcaption {
     margin-top : var(--vspace-1);
 }
 
@@ -1872,93 +1866,6 @@ img,
 }
 
 
-/* =================================================================== 
- * # PRELOADER
- * 
- * 
- * -------------------------------------------------------------------
- * - markup:
- *
- * <div id="preloader">
- *    <div id="loader"></div>
- * </div>
- *
- * ------------------------------------------------------------------- */
-#preloader {
-    position        : fixed;
-    display         : flex;
-    flex-flow       : row wrap;
-    justify-content : center;
-    align-items     : center;
-    background      : var(--color-preloader-bg);
-    z-index         : 500;
-    height          : 100vh;
-    width           : 100%;
-    opacity         : 1;
-}
-
-.no-js #preloader {
-    display : none;
-}
-
-#loader {
-    width   : var(--vspace-1_5);
-    height  : var(--vspace-1_5);
-    padding : 0;
-    opacity : 1;
-}
-
-#loader:before {
-    content           : "";
-    border-top        : 4px solid var(--color-loader-light);
-    border-right      : 4px solid var(--color-loader-light);
-    border-bottom     : 4px solid var(--color-loader-light);
-    border-left       : 4px solid var(--color-loader);
-    -webkit-animation : load 1.1s infinite linear;
-    animation         : load 1.1s infinite linear;
-    display           : block;
-    border-radius     : 50%;
-    width             : 100%;
-    height            : 100%;
-}
-
-@-webkit-keyframes load {
-    0% {
-        -webkit-transform : rotate(0deg);
-        transform         : rotate(0deg);
-    }
-
-    100% {
-        -webkit-transform : rotate(360deg);
-        transform         : rotate(360deg);
-    }
-}
-
-@keyframes load {
-    0% {
-        transform : rotate(0deg);
-    }
-
-    100% {
-        transform : rotate(360deg);
-    }
-}
-
-/* ------------------------------------------------------------------- 
- * ## page loaded
- * ------------------------------------------------------------------- */
-.ss-loaded #preloader {
-    opacity    : 0;
-    visibility : hidden;
-    transition : all .6s .9s ease-in-out;
-}
-
-.ss-loaded #preloader #loader {
-    opacity    : 0;
-    transition : opacity .6s ease-in-out;
-}
-
-
 /* ===================================================================
  * # FORM
  *
@@ -2172,11 +2079,11 @@ input[type="button"] {
     -moz-osx-font-smoothing : grayscale;
 }
 
-.btn:focus,
-button:focus,
-input[type="submit"]:focus,
-input[type="reset"]:focus,
-input[type="button"]:focus,
+.btn:focus-visible,
+button:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="reset"]:focus-visible,
+input[type="button"]:focus-visible,
 .btn:hover,
 button:hover,
 input[type="submit"]:hover,
@@ -2746,11 +2653,6 @@ td:last-child {
     max-width : var(--width-narrow);
 }
 
-.basicLightbox iframe {
-    width        : 880px;
-    aspect-ratio : 16/9;
-}
-
 /* ------------------------------------------------------------------- 
  * ## theme-specific typography classes
  * ------------------------------------------------------------------- */
@@ -2765,6 +2667,8 @@ td:last-child {
 }
 
 .text-pretitle {
+    font-family    : var(--font-2);
+    line-height    : calc(1.125 * var(--space));
     font-weight    : 600;
     font-size      : var(--text-sm);
     text-transform : uppercase;
@@ -2934,25 +2838,6 @@ img.u-pull-left {
 .list-block__icon svg path,
 .list-block__icon svg circle {
     fill : var(--color-1);
-}
-
-/* ------------------------------------------------------------------- 
- * ## swiper overrides
- * ------------------------------------------------------------------- */
-.swiper-container .swiper-pagination-bullets .swiper-pagination-bullet {
-    margin : 0 1.2rem;
-}
-
-.swiper-container .swiper-pagination-bullet {
-    width      : 8px;
-    height     : 8px;
-    background : var(--color-gray-12);
-    opacity    : 1;
-}
-
-.swiper-container .swiper-pagination-bullet-active {
-    background : var(--color-gray-19);
-    opacity    : 1;
 }
 
 /* ------------------------------------------------------------------- 
@@ -3141,7 +3026,7 @@ img.u-pull-left {
     font-size           : 1.4rem;
     font-weight         : 400;
     line-height         : var(--vspace-1);
-    color               : rgba(255, 255, 255, 0.6);
+    color               : rgba(255, 255, 255, 0.68);
     padding             : 0 1.2rem;
     transition-property : color, background-color;
 }
@@ -3387,6 +3272,7 @@ img.u-pull-left {
     background-color         : #1C1C24;
     width                    : 100%;
     height                   : 100vh;
+    height                   : 100svh;
     min-height               : calc(25.5 * var(--space));
     overflow                 : hidden;
     position                 : relative;
@@ -3398,10 +3284,11 @@ img.u-pull-left {
 .s-intro__bg {
     display             : block;
     background-image    : url(../images/hero-bg.jpg);
+    background-image    : image-set(url(../images/hero-bg.webp) type("image/webp"), url(../images/hero-bg.jpg) type("image/jpeg"));
     background-repeat   : no-repeat;
     background-position : center;
     background-size     : cover;
-    height              : 100vx;
+    height              : 100%;
     width               : calc(50% - 15vw);
     position            : absolute;
     top                 : 0;
@@ -3455,11 +3342,9 @@ img.u-pull-left {
 }
 
 .s-intro__content-bg {
+    isolation           : isolate;
     display             : block;
-    background-image    : url(../images/hero-image.jpg);
-    background-repeat   : no-repeat;
-    background-position : center;
-    background-size     : cover;
+    overflow            : hidden;
     width               : 600px;
     position            : absolute;
     top                 : var(--content-padding-top);
@@ -3468,7 +3353,21 @@ img.u-pull-left {
     left                : auto;
 }
 
+.s-intro__content-bg picture,
+.s-intro__content-bg img {
+    display    : block;
+    width      : 100%;
+    height     : 100%;
+    margin     : 0;
+}
+
+.s-intro__content-bg img {
+    object-fit      : cover;
+    object-position : center;
+}
+
 .s-intro__content-bg::before {
+    z-index        : 1;
     display        : block;
     content        : "";
     position       : absolute;
@@ -3487,7 +3386,7 @@ img.u-pull-left {
     --text-title-size : 8.8rem;
     --text-multiplier : 1;
     font-weight       : 600;
-    font-size         : calc(var(--text-title-size) * var(--text-multiplier));
+    font-size         : clamp(4.2rem, 2.4rem + 4.5vw, 8.8rem);
     line-height       : 1.227;
     color             : white;
     padding-top       : var(--vspace-0_75);
@@ -3501,7 +3400,7 @@ img.u-pull-left {
     --text-title-size : 8.8rem;
     --text-multiplier : 0.5;
     font-weight       : 600;
-    font-size         : calc(var(--text-title-size) * var(--text-multiplier));
+    font-size         : clamp(2.1rem, 1.2rem + 2.25vw, 4.4rem);
     line-height       : 1.227;
     color             : white;
     text-shadow       : 2px 2px 6px rgba(0, 0, 0, 0.9);
@@ -3610,87 +3509,6 @@ img.u-pull-left {
     color : var(--color-1);
 }
 
-/* --------------------------------------------------------------------
- * ## intro transitions
- * -------------------------------------------------------------------- */
-.s-header__inner,
-.s-intro__bg,
-.s-intro__content-bg,
-.s-intro__content-title,
-.s-intro__content-buttons,
-.s-intro__scroll-down {
-    transition-timing-function : cubic-bezier(0.28, 0.12, 0.22, 1);
-    transition-duration        : .8s;
-    transition-delay           : 0s;
-    opacity                    : 0;
-}
-
-.s-header__inner,
-.s-intro__bg {
-    transition-duration : .6s;
-}
-
-.s-header__inner {
-    transition-property : opacity;
-}
-
-.s-intro__content-bg,
-.s-intro__content-title,
-.s-intro__content-buttons {
-    transition-property : opacity, transform;
-    transform           : translate(0, 100%);
-}
-
-.s-intro__scroll-down {
-    transition-property : opacity, bottom;
-    bottom              : -150px;
-}
-
-.no-js .s-intro__bg,
-.no-js .s-intro__scroll-down,
-.ss-show .s-intro__bg,
-.ss-show .s-intro__scroll-down {
-    opacity : 1;
-}
-
-.no-js .s-header__inner,
-.no-js .s-intro__content-bg,
-.no-js .s-intro__content-title,
-.no-js .s-intro__content-buttons,
-.ss-show .s-header__inner,
-.ss-show .s-intro__content-bg,
-.ss-show .s-intro__content-title,
-.ss-show .s-intro__content-buttons {
-    opacity   : 1;
-    transform : translate(0, 0);
-}
-
-.no-js .s-intro__bg,
-.ss-show .s-intro__bg {
-    transition-delay : .2s;
-}
-
-.no-js .s-intro__content-bg,
-.ss-show .s-intro__content-bg {
-    transition-delay : .4s;
-}
-
-.no-js .s-intro__content-title,
-.ss-show .s-intro__content-title {
-    transition-delay : .8s;
-}
-
-.no-js .s-intro__content-buttons,
-.ss-show .s-intro__content-buttons {
-    transition-delay : 1.2s;
-}
-
-.no-js .s-intro__scroll-down,
-.ss-show .s-intro__scroll-down {
-    transition-delay : 1.4s;
-    bottom           : 0;
-}
-
 /* ------------------------------------------------------------------- 
  * responsive:
  * intro
@@ -3700,9 +3518,6 @@ img.u-pull-left {
         max-width : var(--width-grid-max);
     }
 
-    .s-intro__content-title {
-        --text-multiplier : .86;
-    }
 }
 
 @media screen and (max-width: 1400px) {
@@ -3714,9 +3529,6 @@ img.u-pull-left {
         width : 440px;
     }
 
-    .s-intro__content-title {
-        --text-multiplier : .74;
-    }
 }
 
 @media screen and (max-width: 1200px) {
@@ -3724,9 +3536,6 @@ img.u-pull-left {
         max-width : 960px;
     }
 
-    .s-intro__content-title {
-        --text-multiplier : .68;
-    }
 }
 
 @media screen and (max-width: 1100px) {
@@ -3740,7 +3549,7 @@ img.u-pull-left {
 }
 
 @media screen and (max-width: 1000px) {
-    .s-intro__content-title br {
+    .s-intro__content-blurb br {
         display : none;
     }
 
@@ -3750,9 +3559,6 @@ img.u-pull-left {
 }
 
 @media screen and (max-width: 900px) {
-    .s-intro__content-title {
-        --text-multiplier : .62;
-    }
 
     .s-intro__content-bg {
         width : 420px;
@@ -3760,19 +3566,13 @@ img.u-pull-left {
 }
 
 @media screen and (max-width: 800px) {
-    .s-intro__content-title {
-        --text-multiplier : .58;
-    }
 
-    .s-intro__content-title::before {
+    .s-intro__content-name::before {
         width : var(--vspace-1_25);
     }
 }
 
 @media screen and (max-width: 700px) {
-    .s-intro__content-title {
-        --text-multiplier : .5;
-    }
 }
 
 @media screen and (max-width: 600px) {
@@ -3792,9 +3592,6 @@ img.u-pull-left {
 }
 
 @media screen and (max-width: 500px) {
-    .s-intro__content-title {
-        --text-multiplier : .48;
-    }
 
     .s-intro__social {
         display : none;
@@ -3810,9 +3607,9 @@ img.u-pull-left {
         width : 90vw;
     }
 
-    .s-intro__content-title {
-        --text-multiplier : .42;
-        padding-right     : 0;
+    .s-intro__content-name,
+    .s-intro__content-blurb {
+        padding-right : 0;
     }
 
     .s-intro__content-buttons {
@@ -3906,23 +3703,14 @@ img.u-pull-left {
 }
 
 .bricks-wrapper {
-    display  : block;
-    position : relative;
-}
-
-.bricks-wrapper .grid-sizer,
-.bricks-wrapper .brick {
-    width : 25%;
-}
-
-.bricks-wrapper .grid-sizer--double,
-.bricks-wrapper .brick--double {
-    width : 50%;
+    display               : grid;
+    grid-template-columns : repeat(4, 1fr);
+    position              : relative;
 }
 
 .bricks-wrapper .brick {
-    float   : left;
-    padding : 0;
+    min-width : 0;
+    padding   : 0;
 }
 
 /* ------------------------------------------------------------------- 
@@ -3938,12 +3726,38 @@ img.u-pull-left {
     position : relative;
 }
 
+/* entry links are <button>s: neutralise the generic button styles */
+button.entry__link,
+button.entry__link:hover,
+button.entry__link:focus,
+button.entry__link:focus-visible {
+    --btn-height     : auto;
+    display          : block;
+    width            : 100%;
+    height           : auto;
+    margin           : 0;
+    padding          : 0;
+    border           : 0;
+    border-radius    : 0;
+    background       : none;
+    color            : inherit;
+    font              : inherit;
+    letter-spacing   : normal;
+    line-height      : inherit;
+    text-align       : left;
+    text-transform   : none;
+    white-space      : normal;
+    transition       : none;
+    cursor           : pointer;
+}
+
 .bricks-wrapper .entry__thumb {
     overflow     : hidden;
     aspect-ratio : 1 / 1;
 }
 
-.bricks-wrapper .entry__link img {
+.bricks-wrapper .entry__link img,
+.bricks-wrapper .entry__link picture {
     display        : block;
     width          : 100%;
     max-width      : 100%;
@@ -4015,7 +3829,7 @@ img.u-pull-left {
 .bricks-wrapper .entry__cat {
     font-size   : calc(var(--text-size) * 0.7778);
     line-height : 1.8;
-    color       : rgba(255, 255, 255, 0.3);
+    color       : rgba(255, 255, 255, 0.78);
 }
 
 .bricks-wrapper .entry__title {
@@ -4028,22 +3842,53 @@ img.u-pull-left {
 
 /* on hover
  */
-.bricks-wrapper .entry:hover .entry__link::before {
+.bricks-wrapper .entry:hover .entry__link::before,
+.bricks-wrapper .entry:focus-within .entry__link::before {
     opacity    : 1;
     visibility : visible;
 }
 
-.bricks-wrapper .entry:hover .entry__link::after {
+.bricks-wrapper .entry:hover .entry__link::after,
+.bricks-wrapper .entry:focus-within .entry__link::after {
     opacity    : 1;
     visibility : visible;
     transform  : scale(1);
 }
 
-.bricks-wrapper .entry:hover .entry__link img {
+.bricks-wrapper .entry:hover .entry__link img,
+.bricks-wrapper .entry:focus-within .entry__link img {
     transform : scale(1.05);
 }
 
-.bricks-wrapper .entry:hover .entry__info {
+@media (prefers-reduced-motion: reduce) {
+    .bricks-wrapper .entry:hover .entry__link img,
+    .bricks-wrapper .entry:focus-within .entry__link img {
+        transform : none;
+    }
+
+    .bricks-wrapper .entry__link::after,
+    .bricks-wrapper .entry__info {
+        transform : none;
+    }
+}
+
+/* touch screens have no hover: keep the project title visible */
+@media (hover: none) and (pointer: coarse) {
+    .bricks-wrapper .entry__info {
+        opacity    : 1;
+        visibility : visible;
+        transform  : translateY(0);
+    }
+
+    .bricks-wrapper .entry__link::before {
+        background : linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 55%);
+        opacity    : 1;
+        visibility : visible;
+    }
+}
+
+.bricks-wrapper .entry:hover .entry__info,
+.bricks-wrapper .entry:focus-within .entry__info {
     opacity    : 1;
     visibility : visible;
     transform  : translateY(0);
@@ -4072,7 +3917,8 @@ img.u-pull-left {
     margin-bottom : var(--vspace-0_75);
 }
 
-.modal-popup h5 {
+.modal-popup h5,
+.modal-popup__heading {
     font-family   : var(--font-1);
     font-size     : var(--text-size);
     line-height   : var(--vspace-1);
@@ -4125,7 +3971,7 @@ img.u-pull-left {
 
 .modal-popup__details {
     background-color : rgba(255, 255, 255, 0.9);
-    font-size        : var(--text-s);
+    font-size        : var(--text-sm);
     line-height      : var(--vspace-1_25);
     color            : var(--color-1);
     padding          : 0 1.2rem;
@@ -4156,9 +4002,8 @@ img.u-pull-left {
 
 @media screen and (max-width: 1000px) {
 
-    .bricks-wrapper .grid-sizer,
-    .bricks-wrapper .brick {
-        width : 50%;
+    .bricks-wrapper {
+        grid-template-columns : repeat(2, 1fr);
     }
 }
 
@@ -4176,10 +4021,8 @@ img.u-pull-left {
 
 @media screen and (max-width: 550px) {
 
-    .bricks-wrapper .grid-sizer,
-    .bricks-wrapper .brick {
-        width : 100%;
-        float : none;
+    .bricks-wrapper {
+        grid-template-columns : 1fr;
     }
 }
 
@@ -4330,10 +4173,6 @@ img.u-pull-left {
     padding-bottom : var(--vspace-4);
 }
 
-.s-testimonials .swiper-container {
-    padding-bottom : var(--vspace-2);
-}
-
 /* ------------------------------------------------------------------- 
  * ## testimonial slider 
  * ------------------------------------------------------------------- */
@@ -4422,7 +4261,8 @@ img.u-pull-left {
     position         : relative;
 }
 
-.s-footer h6 {
+.s-footer h6,
+.s-footer .h6 {
     margin-top : 0;
 }
 
@@ -4703,4 +4543,227 @@ img.u-pull-left {
         height : var(--vspace-1_5);
         width  : var(--vspace-1_5);
     }
+}
+
+
+/* ===================================================================
+ * # MODERN ADDITIONS
+ * ------------------------------------------------------------------- */
+
+p,
+li {
+    overflow-wrap : break-word;
+}
+
+/* hero: no JS-gated reveal any more */
+.s-header__inner,
+.s-intro__bg,
+.s-intro__content-bg,
+.s-intro__content-buttons,
+.s-intro__scroll-down {
+    opacity : 1;
+}
+
+/* smooth anchor scrolling, view transitions between pages */
+html {
+    scroll-padding-top : 8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior : smooth;
+    }
+
+    @view-transition {
+        navigation : auto;
+    }
+}
+
+/* skip link + visually-hidden helper */
+.skip-link {
+    z-index          : 1000;
+    background-color : white;
+    color            : black;
+    font-family      : var(--font-2);
+    font-size        : var(--text-sm);
+    padding          : 1.2rem 2rem;
+    position         : fixed;
+    top              : 1rem;
+    left             : 1rem;
+}
+
+.u-screen-reader-text:where(:not(:focus-within, :active)) {
+    clip      : rect(1px, 1px, 1px, 1px);
+    clip-path : inset(50%);
+}
+
+.skip-link.u-screen-reader-text:where(:focus-within, :active) {
+    clip      : auto;
+    clip-path : none;
+    height    : auto;
+    width     : auto;
+    margin    : 0;
+    overflow  : visible;
+}
+
+/* keyboard focus */
+:focus-visible {
+    outline        : 2px solid var(--color-1);
+    outline-offset : 3px;
+}
+
+/* menu toggle is a <button> now */
+button.s-header__menu-toggle,
+button.s-header__menu-toggle:hover,
+button.s-header__menu-toggle:focus,
+button.s-header__menu-toggle:focus-visible {
+    background    : none;
+    border        : 0;
+    border-radius : 0;
+    margin        : 0;
+    padding       : 0;
+    height        : var(--header-height);
+    line-height   : 1;
+    font          : 0/0 a;
+    color         : transparent;
+}
+
+button.s-header__menu-toggle:focus-visible {
+    outline        : 2px solid var(--color-1);
+    outline-offset : -4px;
+}
+
+/* back to top link text */
+.ss-go-top a {
+    color : transparent;
+}
+
+/* ---- project dialogs ---- */
+dialog.folio-dialog {
+    padding             : 0;
+    border              : 0;
+    background          : transparent;
+    color               : inherit;
+    width               : fit-content;
+    max-width           : min(680px, 100%);
+    max-height          : 90vh;
+    max-height          : 90dvh;
+    margin              : auto;
+    overflow            : visible;
+    overscroll-behavior : contain;
+}
+
+dialog.folio-dialog .modal-popup {
+    max-height : 90vh;
+    max-height : 90dvh;
+    overscroll-behavior : contain;
+}
+
+dialog.folio-dialog::backdrop {
+    background          : #161616;
+    overscroll-behavior : contain;
+}
+
+html:has(dialog.folio-dialog[open]) {
+    overflow : hidden;
+}
+
+.modal-popup__heading {
+    margin-top : 0;
+}
+
+.folio-dialog__close,
+.folio-dialog__close:hover,
+.folio-dialog__close:focus,
+.folio-dialog__close:focus-visible {
+    z-index             : 3;
+    --btn-height        : auto;
+    display             : block;
+    cursor              : pointer;
+    height              : 3.6rem;
+    width               : 3.6rem;
+    margin              : 0;
+    padding             : 0;
+    border              : 0;
+    border-radius       : 50%;
+    background-color    : transparent;
+    background-image    : url(../images/icons/icon-close-2.svg);
+    background-position : center;
+    background-size     : 1.6rem 1.6rem;
+    background-repeat   : no-repeat;
+    font                : 0/0 a;
+    color               : transparent;
+    position            : fixed;
+    top                 : 1.6rem;
+    right               : 1.8rem;
+}
+
+/* video in the dialog keeps its intrinsic ratio */
+.modal-popup video {
+    height       : auto;
+    aspect-ratio : 2200 / 1140;
+}
+
+/* open / close transition (no transform/scale on the dialog itself: the
+   close button is position:fixed relative to the viewport) */
+dialog.folio-dialog,
+dialog.folio-dialog::backdrop {
+    opacity             : 0;
+    transition-property : opacity, display, overlay;
+    transition-duration : 0.4s;
+    transition-timing-function : ease;
+    transition-behavior : allow-discrete;
+}
+
+dialog.folio-dialog[open] {
+    opacity : 1;
+}
+
+dialog.folio-dialog[open]::backdrop {
+    opacity : 1;
+}
+
+@starting-style {
+    dialog.folio-dialog[open],
+    dialog.folio-dialog[open]::backdrop {
+        opacity : 0;
+    }
+}
+
+dialog.folio-dialog[data-closing],
+dialog.folio-dialog[data-closing]::backdrop {
+    opacity : 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog.folio-dialog .modal-popup {
+        scale      : 0.9;
+        transition : scale 0.4s ease;
+    }
+
+    dialog.folio-dialog[open] .modal-popup {
+        scale : none;
+    }
+
+    @starting-style {
+        dialog.folio-dialog[open] .modal-popup {
+            scale : 0.9;
+        }
+    }
+
+    dialog.folio-dialog[data-closing] .modal-popup {
+        scale : 0.9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    dialog.folio-dialog,
+    dialog.folio-dialog::backdrop {
+        transition-duration : 0.1s;
+    }
+}
+
+/* keep closed dialogs hidden */
+dialog.folio-dialog:not([open]) {
+    display : none;
 }

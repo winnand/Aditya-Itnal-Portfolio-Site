@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 
     <!--- basic page needs
@@ -57,32 +57,26 @@
     </script>
     <meta name="theme-color" content="#000000">
 
-    <script>
-        document.documentElement.classList.remove('no-js');
-        document.documentElement.classList.add('js');
-    </script>
-
     <!-- CSS
     ================================================== -->
-    <link rel="stylesheet" href="css/vendor.css">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
 
     <!-- favicons
     ================================================== -->
     <link rel="icon" type="image/svg+xml" href="images/logo.svg">
     <link rel="manifest" href="site.webmanifest">
 
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 </head>
 
 
 <body id="top">
+<a class="skip-link u-screen-reader-text" href="#main-content">Skip to content</a>
 
 
-    <!-- preloader
-    ================================================== -->
-    <div id="preloader">
-        <div id="loader"></div>
-    </div>
 
 
     <!-- page wrap
@@ -99,14 +93,14 @@
                 <div class="s-header__block">
                     <div class="s-header__logo">
                         <a class="logo" href="index.html">
-                            <img src="images/logo.svg" alt="Homepage">
+                            <img src="images/logo.svg" alt="Homepage" width="48" height="48">
                         </a>
                     </div>
 
-                    <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+                    <button type="button" class="s-header__menu-toggle" aria-expanded="false" aria-controls="header-nav"><span>Menu</span></button>
                 </div> <!-- end s-header__block -->
 
-                <nav class="s-header__nav">
+                <nav id="header-nav" class="s-header__nav" aria-label="Primary">
 
                     <ul class="s-header__menu-links">
                         <li class="current"><a href="#intro" class="smoothscroll">Intro</a></li>
@@ -118,13 +112,13 @@
                     <ul class="s-header__social">
                         <li>
                             <a href="https://github.com/winnand" target="_blank" rel="noopener noreferrer">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.292-1.552 3.3-1.23 3.3-1.23.653 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.804 5.625-5.475 5.921.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.292-1.552 3.3-1.23 3.3-1.23.653 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.804 5.625-5.475 5.921.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                                 <span class="u-screen-reader-text">GitHub</span>
                             </a>
                         </li>
                         <li>
                             <a href="https://www.linkedin.com/in/aditya-itnal" target="_blank" rel="noopener noreferrer">
-                                <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
                                 <span class="u-screen-reader-text">LinkedIn</span>
                             </a>
                         </li>
@@ -139,18 +133,18 @@
 
         <!-- # site-content
         ================================================== -->
-        <section id="content" class="s-content">
+        <main id="main-content" class="s-content">
 
 
             <!-- intro
             ----------------------------------------------- -->
-            <section id="intro" class="s-intro target-section">
+            <section id="intro" tabindex="-1" class="s-intro target-section">
 
                 <div class="s-intro__bg"></div>
 
                 <div class="row s-intro__content">
 
-                    <div class="s-intro__content-bg"></div>
+                    <div class="s-intro__content-bg"><picture><source srcset="images/hero-image.avif" type="image/avif"><source srcset="images/hero-image.webp" type="image/webp"><img src="images/hero-image.jpg" alt="" width="2315" height="2209" fetchpriority="high" decoding="async"></picture></div>
 
                     <div class="column lg-12 s-intro__content-inner">
 
@@ -182,10 +176,10 @@
 
             <!-- about
             ----------------------------------------------- -->
-            <section id="about" class="s-about target-section">
+            <section id="about" tabindex="-1" class="s-about target-section">
 
                 <div class="row section-header" data-num="01">
-                    <h3 class="column lg-12 section-header__pretitle pretitle text-pretitle">About Me</h3>
+                    <p class="column lg-12 section-header__pretitle pretitle text-pretitle">About Me</p>
                     <div class="column lg-6 stack-on-1100 section-header__primary">
                         <h2 class="title text-display-1">
                         Purdue student based in West Lafayette, IN,
@@ -203,7 +197,7 @@
                         <div class="column list-block__item">
                             <div class="list-block__title">
                                 <div class="list-block__icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                         <path style="fill: none; stroke: rgb(242, 99, 33); stroke-width: 2px;" d="M 6.177 14.021 C 3.47 14.094 1.804 9.866 6.136 9.059 C 8.283 8.751 20.89 14.33 20.091 14.362 L 6.177 14.021 Z"></path>
                                         <path style="fill: none; stroke: rgb(242, 99, 33); stroke-dasharray: 2; stroke-width: 2px;" d="M 1.032 8.88 C 1.634 6.843 5.643 4.525 7.413 4.964 C 14.108 6.623 24.161 11.848 23.172 11.492"></path>
                                         <path style="fill: none; stroke: rgb(242, 99, 33); stroke-dasharray: 2; stroke-width: 2px;" d="M 1.111 14.743 C 0.366 15.303 3.655 18.458 5.458 18.414 C 7.361 18.414 23.954 18.416 23.954 18.416"></path>
@@ -224,7 +218,7 @@
                         <div class="column list-block__item">
                             <div class="list-block__title">
                                 <div class="list-block__icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="m21.406 6.086-9-4a1.001 1.001 0 0 0-.813 0l-9 4c-.02.009-.034.024-.054.035-.028.014-.058.023-.084.04-.022.015-.039.034-.06.05a.87.87 0 0 0-.19.194c-.02.028-.041.053-.059.081a1.119 1.119 0 0 0-.076.165c-.009.027-.023.052-.031.079A1.013 1.013 0 0 0 2 7v10c0 .396.232.753.594.914l9 4c.13.058.268.086.406.086a.997.997 0 0 0 .402-.096l.004.01 9-4A.999.999 0 0 0 22 17V7a.999.999 0 0 0-.594-.914zM12 4.095 18.538 7 12 9.905l-1.308-.581L5.463 7 12 4.095zM4 16.351V8.539l7 3.111v7.811l-7-3.11zm9 3.11V11.65l7-3.111v7.812l-7 3.11z"></path></svg>
+                                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="m21.406 6.086-9-4a1.001 1.001 0 0 0-.813 0l-9 4c-.02.009-.034.024-.054.035-.028.014-.058.023-.084.04-.022.015-.039.034-.06.05a.87.87 0 0 0-.19.194c-.02.028-.041.053-.059.081a1.119 1.119 0 0 0-.076.165c-.009.027-.023.052-.031.079A1.013 1.013 0 0 0 2 7v10c0 .396.232.753.594.914l9 4c.13.058.268.086.406.086a.997.997 0 0 0 .402-.096l.004.01 9-4A.999.999 0 0 0 22 17V7a.999.999 0 0 0-.594-.914zM12 4.095 18.538 7 12 9.905l-1.308-.581L5.463 7 12 4.095zM4 16.351V8.539l7 3.111v7.811l-7-3.11zm9 3.11V11.65l7-3.111v7.812l-7 3.11z"></path></svg>
                                 </div>
                                 <h3 class="h5">Computer Aided Design</h3>
                             </div>
@@ -241,7 +235,7 @@
                         <div class="column list-block__item">
                             <div class="list-block__title">
                                 <div class="list-block__icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                         <text style="fill: rgb(242, 99, 33); font-family: Arial, sans-serif; font-size: 18px; font-weight: 700; white-space: pre;" x="-0.974" y="18.999">&lt; &gt;</text>
                                     </svg>
                                 </div>
@@ -260,7 +254,7 @@
                         <div class="column list-block__item">
                             <div class="list-block__title">
                                 <div class="list-block__icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: none !important;" stroke="#F26321" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: none !important;" stroke="#F26321" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M2.1 3.9l3 12h14l3-12-6 7-4-7-4 7-6-7z" style="fill: none !important;" />
                                         <path d="M5.1 19.9h14" style="fill: none !important;" />
                                     </svg>
@@ -283,10 +277,10 @@
 
             <!-- portfolio
             ----------------------------------------------- -->
-            <section id="projects" class="s-folio target-section">
+            <section id="projects" tabindex="-1" class="s-folio target-section">
 
                 <div class="row section-header light-on-dark" data-num="02">
-                    <h3 class="column lg-12 section-header__pretitle text-pretitle">Projects</h3>
+                    <p class="column lg-12 section-header__pretitle text-pretitle">Projects</p>
                     <div class="column lg-6 stack-on-1100 section-header__primary">
                         <h2 class="title text-display-1">
                             Explore my engineering projects in CFD simulations, CAD, and rocketry.
@@ -303,91 +297,101 @@
                     <div class="column lg-12 masonry">
                         <div class="bricks-wrapper">
 
-                            <div class="grid-sizer"></div>
-
                             <article class="brick entry">
-                                <a href="#modal-04" class="entry__link">
+                                <button type="button" class="entry__link" data-dialog="modal-04">
                                     <div class="entry__thumb">
-                                        <img src="images/AmphDroneProp.png" alt="Render of the three-blade amphibious drone propeller">
+                                        <picture><source srcset="images/AmphDroneProp.avif" type="image/avif"><source srcset="images/AmphDroneProp.webp" type="image/webp"><img src="images/AmphDroneProp.png" alt="Render of the three-blade amphibious drone propeller" width="1920" height="1920" loading="lazy" decoding="async"></picture>
                                     </div>
                                     <div class="entry__info">
                                         <div class="entry__cat">Propulsion / CFD • Purdue VIP</div>
-                                        <h4 class="entry__title">Amphibious UAV Propeller Design</h4>
+                                        <h3 class="entry__title">Amphibious UAV Propeller Design</h3>
                                     </div>
-                                </a>
+                                </button>
                             </article> <!-- entry -->
 
                             <article class="brick entry">
-                                <a href="#modal-07" class="entry__link">
+                                <button type="button" class="entry__link" data-dialog="modal-07">
                                     <div class="entry__thumb">
-                                        <img src="images/edf/EDF-Rotor-Render.png" alt="Onshape model of the 12-blade electric ducted fan rotor">
+                                        <picture><source srcset="images/edf/EDF-Rotor-Render.avif" type="image/avif"><source srcset="images/edf/EDF-Rotor-Render.webp" type="image/webp"><img src="images/edf/EDF-Rotor-Render.png" alt="Onshape model of the 12-blade electric ducted fan rotor" width="832" height="691" loading="lazy" decoding="async"></picture>
                                     </div>
                                     <div class="entry__info">
                                         <div class="entry__cat">Turbomachinery / CFD &bull; Purdue PART</div>
-                                        <h4 class="entry__title">Electric Ducted Fan Rotor Design &amp; CFD</h4>
+                                        <h3 class="entry__title">Electric Ducted Fan Rotor Design &amp; CFD</h3>
                                     </div>
-                                </a>
+                                </button>
+                            </article> <!-- entry -->
+
+                            <article class="brick entry">
+                                <button type="button" class="entry__link" data-dialog="modal-08">
+                                    <div class="entry__thumb">
+                                        <picture><source srcset="images/purpl/purpl-thumb.avif" type="image/avif"><source srcset="images/purpl/purpl-thumb.webp" type="image/webp"><img src="images/purpl/purpl-thumb.png" alt="Fusion 360 render of the T.I.P.S.Y. torch igniter" width="1000" height="1000" loading="lazy" decoding="async"></picture>
+                                    </div>
+                                    <div class="entry__info">
+                                        <div class="entry__cat">Rocket Propulsion &bull; Purdue PURPL</div>
+                                        <h3 class="entry__title">Torch Igniter Design &amp; Analysis</h3>
+                                    </div>
+                                </button>
                             </article> <!-- entry -->
 
 
                             <article class="brick entry">
-                                <a href="#modal-02" class="entry__link">
+                                <button type="button" class="entry__link" data-dialog="modal-02">
                                     <div class="entry__thumb">
-                                        <img src="images/VonKarmanImage.png" alt="Von Kármán Vortex Street CFD Simulation">
+                                        <picture><source srcset="images/VonKarmanImage.avif" type="image/avif"><source srcset="images/VonKarmanImage.webp" type="image/webp"><img src="images/VonKarmanImage.png" alt="Von Kármán Vortex Street CFD Simulation" width="662" height="662" loading="lazy" decoding="async"></picture>
                                     </div>
                                     <div class="entry__info">
                                         <div class="entry__cat">CFD / OpenFOAM • Simulation Video</div>
-                                        <h4 class="entry__title">Von Kármán Vortex Street Simulation</h4>
+                                        <h3 class="entry__title">Von Kármán Vortex Street Simulation</h3>
                                     </div>
-                                </a>
+                                </button>
                             </article> <!-- entry -->
 
                             <article class="brick entry">
-                                <a href="#modal-01" class="entry__link">
+                                <button type="button" class="entry__link" data-dialog="modal-01">
                                     <div class="entry__thumb">
-                                        <img src="images/TARCRocketLaunch.jpg" alt="The American Rocketry Challenge">
+                                        <picture><source srcset="images/TARCRocketLaunch.avif" type="image/avif"><source srcset="images/TARCRocketLaunch.webp" type="image/webp"><img src="images/TARCRocketLaunch.jpg" alt="The American Rocketry Challenge" width="1206" height="1206" loading="lazy" decoding="async"></picture>
                                     </div>
                                     <div class="entry__info">
                                         <div class="entry__cat">Rocketry & Aerodynamics</div>
-                                        <h4 class="entry__title">The American Rocketry Challenge</h4>
+                                        <h3 class="entry__title">The American Rocketry Challenge</h3>
                                     </div>
-                                </a>
+                                </button>
                             </article> <!-- entry -->
 
                             <article class="brick entry">
-                                <a href="#modal-03" class="entry__link">
+                                <button type="button" class="entry__link" data-dialog="modal-03">
                                     <div class="entry__thumb">
-                                        <img src="images/simpit/Full-Desk-Render-square.png" alt="Render of the F/A-18 style flight stick, throttle and rudder pedals on a desk">
+                                        <picture><source srcset="images/simpit/Full-Desk-Render-square.avif" type="image/avif"><source srcset="images/simpit/Full-Desk-Render-square.webp" type="image/webp"><img src="images/simpit/Full-Desk-Render-square.png" alt="Render of the F/A-18 style flight stick, throttle and rudder pedals on a desk" width="918" height="918" loading="lazy" decoding="async"></picture>
                                     </div>
                                     <div class="entry__info">
                                         <div class="entry__cat">CAD / Fusion 360</div>
-                                        <h4 class="entry__title">Flight Simulator Controls</h4>
+                                        <h3 class="entry__title">Flight Simulator Controls</h3>
                                     </div>
-                                </a>
+                                </button>
                             </article> <!-- entry -->
 
                             <article class="brick entry">
-                                <a href="#modal-05" class="entry__link">
+                                <button type="button" class="entry__link" data-dialog="modal-05">
                                     <div class="entry__thumb">
-                                        <img src="images/keyboardRender.png" alt="Custom Keyboard CAD">
+                                        <picture><source srcset="images/keyboardRender.avif" type="image/avif"><source srcset="images/keyboardRender.webp" type="image/webp"><img src="images/keyboardRender.png" alt="Custom Keyboard CAD" width="632" height="632" loading="lazy" decoding="async"></picture>
                                     </div>
                                     <div class="entry__info">
                                         <div class="entry__cat">CAD / Fusion 360</div>
-                                        <h4 class="entry__title">Custom Keyboard</h4>
+                                        <h3 class="entry__title">Custom Keyboard</h3>
                                     </div>
-                                </a>
+                                </button>
                             </article> <!-- entry -->
 
                             <article class="brick entry">
-                                <a href="#modal-06" class="entry__link">
+                                <button type="button" class="entry__link" data-dialog="modal-06">
                                     <div class="entry__thumb">
-                                        <img src="images/MATLABRocketSim.png" alt="Rocket Trajectory Simulator">
+                                        <picture><source srcset="images/MATLABRocketSim.avif" type="image/avif"><source srcset="images/MATLABRocketSim.webp" type="image/webp"><img src="images/MATLABRocketSim.png" alt="Rocket Trajectory Simulator" width="842" height="841" loading="lazy" decoding="async"></picture>
                                     </div>
                                     <div class="entry__info">
                                         <div class="entry__cat">Programming / MATLAB</div>
-                                        <h4 class="entry__title">Rocket Flight Trajectory Simulator</h4>
+                                        <h3 class="entry__title">Rocket Flight Trajectory Simulator</h3>
                                     </div>
-                                </a>
+                                </button>
                             </article> <!-- entry -->
 
                         </div> <!-- end bricks-wrapper -->
@@ -397,12 +401,13 @@
 
                 <!-- modal templates popup
                 -------------------------------------------- -->
-                <div id="modal-01" hidden>
+                <dialog id="modal-01" class="folio-dialog" closedby="any" aria-labelledby="modal-01-title">
+                    <button type="button" class="folio-dialog__close" aria-label="Close dialog">Close</button>
                     <div class="modal-popup">
-                        <img loading="lazy" src="images/TARCRocketSim.jpeg" alt="The American Rocketry Challenge rocket simulation">
+                        <picture><source srcset="images/TARCRocketSim.avif" type="image/avif"><source srcset="images/TARCRocketSim.webp" type="image/webp"><img src="images/TARCRocketSim.jpeg" alt="The American Rocketry Challenge rocket simulation" width="1644" height="650" loading="lazy" decoding="async"></picture>
             
                         <div class="modal-popup__desc">
-                            <h5>The American Rocketry Challenge</h5>
+                            <h1 id="modal-01-title" class="modal-popup__heading">The American Rocketry Challenge</h1>
                             <p>Designed, simulated, and launched competition model rockets for TARC. Handled payload safety, stability analysis, fin optimization, and recovery deployment calculations.</p>
                             <ul class="modal-popup__cat">
                                 <li>Rocketry</li>
@@ -411,18 +416,20 @@
                             </ul>
                         </div>
                     </div>
-                </div> <!-- end modal -->
+                </dialog> <!-- end modal -->
 
-                <div id="modal-02" hidden>
+                <dialog id="modal-02" class="folio-dialog" closedby="any" aria-labelledby="modal-02-title">
+                    <button type="button" class="folio-dialog__close" aria-label="Close dialog">Close</button>
                     <div class="modal-popup">
-                        <video controls loop muted playsinline preload="none" poster="images/VonKarmanImage.png" style="width: 100%; border-radius: 4px; display: block; margin-bottom: 2rem;">
+                        <video width="2200" height="1140" aria-describedby="modal-02-desc" controls loop muted playsinline preload="none" poster="images/VonKarmanImage.png" style="width: 100%; border-radius: 4px; display: block; margin-bottom: 2rem;">
+                            <source src="videos/VonKarmanStreets2.webm" type="video/webm">
                             <source src="videos/VonKarmanStreets2.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
             
                         <div class="modal-popup__desc">
-                            <h5>Von Kármán Vortex Street Simulation</h5>
-                            <p>Transient 2D Computational Fluid Dynamics simulation in OpenFOAM modeling laminar/turbulent vortex shedding behind a circular cylinder. Investigated periodic pressure oscillations, Strouhal number, and fluctuating lift/drag coefficients with optimized time stepping (&Delta;t), Courant number, and boundary layer y+ mesh resolution.</p>
+                            <h1 id="modal-02-title" class="modal-popup__heading">Von Kármán Vortex Street Simulation</h1>
+                            <p id="modal-02-desc">Transient 2D Computational Fluid Dynamics simulation in OpenFOAM modeling laminar/turbulent vortex shedding behind a circular cylinder. Investigated periodic pressure oscillations, Strouhal number, and fluctuating lift/drag coefficients with optimized time stepping (&Delta;t), Courant number, and boundary layer y+ mesh resolution.</p>
                             <ul class="modal-popup__cat">
                                 <li>CFD</li>
                                 <li>OpenFOAM</li>
@@ -431,14 +438,15 @@
                             </ul>
                         </div>
                     </div>
-                </div> <!-- end modal -->
+                </dialog> <!-- end modal -->
 
-                <div id="modal-03" hidden>
+                <dialog id="modal-03" class="folio-dialog" closedby="any" aria-labelledby="modal-03-title">
+                    <button type="button" class="folio-dialog__close" aria-label="Close dialog">Close</button>
                     <div class="modal-popup">
-                        <img loading="lazy" src="images/simpit/Full-Desk-Render.png" alt="Render of the F/A-18 style flight stick, throttle and rudder pedals on a desk">
+                        <picture><source srcset="images/simpit/Full-Desk-Render.avif" type="image/avif"><source srcset="images/simpit/Full-Desk-Render.webp" type="image/webp"><img src="images/simpit/Full-Desk-Render.png" alt="Render of the F/A-18 style flight stick, throttle and rudder pedals on a desk" width="918" height="584" loading="lazy" decoding="async"></picture>
             
                         <div class="modal-popup__desc">
-                            <h5>Flight Simulator Controls</h5>
+                            <h1 id="modal-03-title" class="modal-popup__heading">Flight Simulator Controls</h1>
                             <p>Designed an F/A-18 style flight stick, throttle and rudder pedal set in Fusion 360. It uses Hall effect sensors, a Blue Pill microcontroller, Ethernet-linked modules, generative-design rudder arms and 3D printable parts. <a href="simpit.html">Read the build journal</a></p>
                             <ul class="modal-popup__cat">
                                 <li>CAD</li>
@@ -447,15 +455,16 @@
                             </ul>
                         </div>
                     </div>
-                </div> <!-- end modal -->
+                </dialog> <!-- end modal -->
 
-                <div id="modal-04" hidden>
+                <dialog id="modal-04" class="folio-dialog" closedby="any" aria-labelledby="modal-04-title">
+                    <button type="button" class="folio-dialog__close" aria-label="Close dialog">Close</button>
                     <div class="modal-popup">
-                        <img loading="lazy" src="images/AmphDronePropCFD.jpg" alt="Ansys Fluent velocity vector plot of the swirling flow around the amphibious drone propeller">
+                        <picture><source srcset="images/AmphDronePropCFD.webp" type="image/webp"><img src="images/AmphDronePropCFD.jpg" alt="Ansys Fluent velocity vector plot of the swirling flow around the amphibious drone propeller" width="1952" height="1226" loading="lazy" decoding="async"></picture>
             
                         <div class="modal-popup__desc">
-                            <h5>Amphibious UAV Propeller Design &amp; CFD</h5>
-                            <p>CFD lead for a Purdue VIP team developing a propeller for a drone that flies in air and operates in water. I designed a 10 in. propeller with OpenProp in MATLAB, then wrote a Python Fusion 360 add-in that batch-imports and lofts the blade sections. In Ansys Fluent, I built a Moving Reference Frame (MRF) model with inflation layers and wake refinement, sized the domain from published validation research and moved the solve to the GPU for a 10x speedup. The model predicts 1.6 N of thrust and 0.045 N&middot;m of torque at 3,000 rpm. I also helped integrate the propeller on our thrust stand and presented the CFD results at our research poster session.</p>
+                            <h1 id="modal-04-title" class="modal-popup__heading">Amphibious UAV Propeller Design &amp; CFD</h1>
+                            <p>CFD lead for a Purdue VIP team developing a propeller for a drone that flies in air and operates in water. I designed a 10 in. propeller with OpenProp in MATLAB, then wrote a Python Fusion 360 add-in that batch-imports and lofts the blade sections. In Ansys Fluent, I built a Moving Reference Frame (MRF) model with inflation layers and wake refinement, sized the domain from published validation research and moved the solve to the GPU for a 10x speedup. The model predicts 1.6 N of thrust and 0.045 N&middot;m of torque at 3,000 rpm. I also helped integrate the propeller on our thrust stand and presented the CFD results at our research poster session. <a href="vip.html">Read the technical documentation</a></p>
                             <ul class="modal-popup__cat">
                                 <li>Propulsion</li>
                                 <li>Ansys Fluent</li>
@@ -465,15 +474,16 @@
                             </ul>
                         </div>
                     </div>
-                </div> <!-- end modal -->
+                </dialog> <!-- end modal -->
 
-                <div id="modal-05" hidden>
+                <dialog id="modal-05" class="folio-dialog" closedby="any" aria-labelledby="modal-05-title">
+                    <button type="button" class="folio-dialog__close" aria-label="Close dialog">Close</button>
                     <div class="modal-popup">
 
-                        <img loading="lazy" src="images/winnandTKL/CAD-Case-Render-1.png" alt="Custom Keyboard & CFD Enclosures">
+                        <picture><source srcset="images/winnandTKL/CAD-Case-Render-1.avif" type="image/avif"><source srcset="images/winnandTKL/CAD-Case-Render-1.webp" type="image/webp"><img src="images/winnandTKL/CAD-Case-Render-1.png" alt="Custom Keyboard & CFD Enclosures" width="1920" height="632" loading="lazy" decoding="async"></picture>
             
                         <div class="modal-popup__desc">
-                            <h5>Custom Mechanical Keyboard</h5>
+                            <h1 id="modal-05-title" class="modal-popup__heading">Custom Mechanical Keyboard</h1>
                             <p>Designed parametric mechanical keyboard casings, and mounting plates in Fusion 360. Utilized complex sketching and multi-part parametric modeling. <a href="winnandTKL.html">Read the build journal</a></p>
                             <ul class="modal-popup__cat">
                                 <li>CAD</li>
@@ -484,14 +494,15 @@
                             </ul>
                         </div>
                     </div>
-                </div> <!-- end modal -->
+                </dialog> <!-- end modal -->
 
-                <div id="modal-06" hidden>
+                <dialog id="modal-06" class="folio-dialog" closedby="any" aria-labelledby="modal-06-title">
+                    <button type="button" class="folio-dialog__close" aria-label="Close dialog">Close</button>
                     <div class="modal-popup">
-                        <img loading="lazy" src="images/MATLABRocketSimDesc.png" alt="Rocket Trajectory Simulator">
+                        <picture><source srcset="images/MATLABRocketSimDesc.avif" type="image/avif"><source srcset="images/MATLABRocketSimDesc.webp" type="image/webp"><img src="images/MATLABRocketSimDesc.png" alt="Rocket Trajectory Simulator" width="1782" height="812" loading="lazy" decoding="async"></picture>
             
                         <div class="modal-popup__desc">
-                            <h5>Rocket Flight Trajectory Simulator</h5>
+                            <h1 id="modal-06-title" class="modal-popup__heading">Rocket Flight Trajectory Simulator</h1>
                             <p>Developed a flight dynamic simulation program in MATLAB & Simulink that computes numerical trajectory profiles factoring in atmospheric density changes, aerodynamic drag, launch angle, and wind shear.</p>
                             <ul class="modal-popup__cat">
                                 <li>MATLAB & Simulink</li>
@@ -502,14 +513,15 @@
             
                         <a href="https://github.com/winnand/simulink-rocket-simulator" class="modal-popup__details" target="_blank" rel="noopener noreferrer">View on GitHub</a>
                     </div>
-                </div> <!-- end modal -->
+                </dialog> <!-- end modal -->
 
-                <div id="modal-07" hidden>
+                <dialog id="modal-07" class="folio-dialog" closedby="any" aria-labelledby="modal-07-title">
+                    <button type="button" class="folio-dialog__close" aria-label="Close dialog">Close</button>
                     <div class="modal-popup">
-                        <img loading="lazy" src="images/edf/EDF-Blade-Passage.png" alt="Onshape model of a single EDF rotor blade passage">
+                        <picture><source srcset="images/edf/EDF-Blade-Passage.avif" type="image/avif"><source srcset="images/edf/EDF-Blade-Passage.webp" type="image/webp"><img src="images/edf/EDF-Blade-Passage.png" alt="Onshape model of a single EDF rotor blade passage" width="962" height="685" loading="lazy" decoding="async"></picture>
 
                         <div class="modal-popup__desc">
-                            <h5>Electric Ducted Fan Rotor Design &amp; CFD</h5>
+                            <h1 id="modal-07-title" class="modal-popup__heading">Electric Ducted Fan Rotor Design &amp; CFD</h1>
                             <p>Designed an electric ducted fan (EDF) rotor for the Purdue Aerial Robotics Team (PART). I wrote a MATLAB script that solves the velocity triangles at each radial station to set the blade inlet and outlet angles and twist from hub to tip. From those angles, I built airfoil sections and lofted the blade in Onshape, then modeled the flow through the rotor in Ansys Fluent to evaluate its performance. I also designed a mold for carbon fiber blades before the team moved to injection molding the rotor in carbon fiber reinforced nylon. <a href="edf.html">Read the build journal</a></p>
                             <ul class="modal-popup__cat">
                                 <li>Turbomachinery</li>
@@ -519,19 +531,38 @@
                             </ul>
                         </div>
                     </div>
-                </div> <!-- end modal -->
+                </dialog> <!-- end modal -->
+
+                <dialog id="modal-08" class="folio-dialog" closedby="any" aria-labelledby="modal-08-title">
+                    <button type="button" class="folio-dialog__close" aria-label="Close dialog">Close</button>
+                    <div class="modal-popup">
+                        <picture><source srcset="images/purpl/purpl-modal.avif" type="image/avif"><source srcset="images/purpl/purpl-modal.webp" type="image/webp"><img src="images/purpl/purpl-modal.png" alt="Fusion 360 render and section view of the T.I.P.S.Y. torch igniter" width="1200" height="800" loading="lazy" decoding="async"></picture>
+
+                        <div class="modal-popup__desc">
+                            <h1 id="modal-08-title" class="modal-popup__heading">Torch Igniter Design &amp; Analysis</h1>
+                            <p>Igniter Engineer on Purdue PURPL's Torch Test Program (Team 11). Designed a 15 N gaseous oxygen and ethanol coaxial swirl torch igniter. I chose the propellants and mixture ratio in RocketCEA, sized the chamber, throat and swirl injector elements in Python using Bazarov's method, and modeled the assembly in Fusion 360. The report also covers hoop-stress and bolt checks, an FMEA, and a $100.76 bill of materials for manufacture at BIDC. <a href="purpl.html">Read the design report</a></p>
+                            <ul class="modal-popup__cat">
+                                <li>Rocket Propulsion</li>
+                                <li>RocketCEA / Python</li>
+                                <li>Fusion 360</li>
+                                <li>Swirl Injectors</li>
+                                <li>DFM &amp; Stress Analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </dialog> <!-- end modal -->
 
 
             </section> <!-- end s-folio -->
 
-        </section> <!-- end s-content -->
+        </main> <!-- end s-content -->
 
         <!-- # site-footer
         ================================================== -->
-        <footer id="footer" class="s-footer target-section">
+        <footer id="footer" tabindex="-1" class="s-footer target-section">
 
             <div class="row section-header" data-num="03">
-                <h3 class="column lg-12 section-header__pretitle text-pretitle">Get In Touch</h3>
+                <p class="column lg-12 section-header__pretitle text-pretitle">Get In Touch</p>
                 <div class="column lg-6 stack-on-1100 section-header__primary">
                     <h2 class="title text-display-1">
                     Want to contact me? Reach me at <a href="mailto:adityaitnal@gmail.com">adityaitnal@gmail.com</a>
@@ -541,7 +572,7 @@
                 <div class="column lg-6 stack-on-1100 section-header__secondary">
                     
                     <div class="contact-block">
-                        <h6>Location:</h6>
+                        <h3 class="h6">Location:</h3>
                         <p>
                         Frisco, TX <br>
                         West Lafayette, IN
@@ -549,7 +580,7 @@
                     </div>
 
                     <div class="contact-block">
-                        <h6>Phone:</h6>
+                        <h3 class="h6">Phone:</h3>
                             <a href="tel:972-876-5256" class="text-display-3">+1 (972) 876-5256</a>
                     </div>
 
@@ -564,13 +595,13 @@
                     <ul class="s-header__social">
                         <li>
                             <a href="https://github.com/winnand" target="_blank" rel="noopener noreferrer">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.292-1.552 3.3-1.23 3.3-1.23.653 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.804 5.625-5.475 5.921.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.292-1.552 3.3-1.23 3.3-1.23.653 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.804 5.625-5.475 5.921.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                                 <span class="u-screen-reader-text">GitHub</span>
                             </a>
                         </li>
                         <li>
                             <a href="https://www.linkedin.com/in/aditya-itnal" target="_blank" rel="noopener noreferrer">
-                                <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
                                 <span class="u-screen-reader-text">LinkedIn</span>
                             </a>
                         </li>
@@ -586,8 +617,8 @@
             </div> <!-- s-footer__bottom -->
     
             <div class="ss-go-top">
-                <a class="smoothscroll" title="Back to Top" href="#top">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M6 4h12v2H6zm5 10v6h2v-6h5l-6-6-6 6z"></path></svg>
+                <a href="#top"><span class="u-screen-reader-text">Back to Top</span>
+                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M6 4h12v2H6zm5 10v6h2v-6h5l-6-6-6 6z"></path></svg>
                 </a>
             </div> <!-- end ss-go-top -->
     
@@ -598,8 +629,7 @@
 
     <!-- Java Script
     ================================================== -->
-    <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
+    <script defer src="js/main.js"></script>
 
 </body>
 </html>

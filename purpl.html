@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coaxial Swirl Torch Igniter - Design Report | Aditya Itnal</title>
+  <meta name="description" content="Design report for a 15 N (3.4 lbf) GOX/ethanol torch igniter: RocketCEA thermochemistry, Bazarov swirl injector sizing, Fusion 360 CAD, hoop-stress and bolt checks, FMEA, and BOM.">
+  <meta name="author" content="Aditya Itnal">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Coaxial Swirl Torch Igniter - Design Report | Aditya Itnal">
+  <meta property="og:description" content="Design report for a 15 N (3.4 lbf) GOX/ethanol torch igniter: RocketCEA thermochemistry, Bazarov swirl injector sizing, Fusion 360 CAD, hoop-stress and bolt checks, FMEA, and BOM.">
+  <meta property="og:image" content="https://adityaitnal.com/images/purpl/purpl-modal.png">
+  <meta property="og:url" content="https://adityaitnal.com/purpl">
+  <meta property="og:site_name" content="Aditya Itnal">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://adityaitnal.com/purpl">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="site.webmanifest">
+  <style>
+    h2[id] { scroll-margin-top: 2rem; }
+    h1.s-intro__content-name { margin-bottom: var(--vspace-1); }
+    .purpl-toc { margin: 2rem 0; padding: 1.2rem 1.6rem; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; }
+    .purpl-toc ol { margin: 0; padding-left: 1.4em; }
+    .winnand-tkl-page th { color: #fff; }
+    .winnand-tkl-page th, .winnand-tkl-page td { border-color: rgba(255,255,255,.14); }
+    .fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.5rem 0; }
+    .fig-row figure { margin: 0; }
+    .fig-row img, figure img { background: #fff; width: 100%; height: auto; }
+    figcaption { font-size: 1.4rem; opacity: .75; margin-top: .6rem; }
+  </style>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+</head>
+
+<body id="top" class="winnand-tkl-page">
+<a class="skip-link u-screen-reader-text" href="#main-content">Skip to content</a>
+
+  <div id="page" class="s-pagewrap">
+    <header class="s-header">
+      <div class="row s-header__inner">
+        <div class="s-header__block">
+          <div class="s-header__logo">
+            <a class="logo" href="index.html">
+              <img src="images/logo.svg" alt="Homepage" width="48" height="48">
+            </a>
+          </div>
+          <button type="button" class="s-header__menu-toggle" aria-expanded="false" aria-controls="header-nav"><span>Menu</span></button>
+        </div>
+
+        <nav id="header-nav" class="s-header__nav" aria-label="Primary">
+          <ul class="s-header__menu-links">
+            <li><a href="index.html#intro">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+          </ul>
+
+          <ul class="s-header__social">
+            <li>
+              <a href="https://github.com/winnand" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610-.546-1.387-1.333-1.756-1.333-1.756-1.090-.745.083-.729.083-.729 1.205.084 1.840 1.237 1.840 1.237 1.070 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.300 1.230a11.500 11.500 0 0 1 6 0c2.292-1.552 3.300-1.230 3.300-1.230.653 1.652.242 2.873.118 3.176.770.840 1.235 1.911 1.235 3.221 0 4.610-2.804 5.625-5.475 5.921.430.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <span class="u-screen-reader-text">GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/aditya-itnal" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
+                <span class="u-screen-reader-text">LinkedIn</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="s-about">
+      <div class="row">
+        <div class="column">
+        <h1 class="s-intro__content-name text-display-1 text-color-1">Coaxial Swirl Torch Igniter - Design Report</h1>
+        <p>This is the design report for the torch igniter built by PURPL Torch Test Program Team 11 ("T.I.P.S.Y.": Josh Truman, Aditya Itnal and Jake Lucas) at Purdue. It is a small gaseous oxygen (GOX) and ethanol igniter, sized from thermochemistry to a bill of materials. This page covers the design and analysis only.</p>
+        <nav class="purpl-toc" aria-label="Contents"><strong>Contents</strong>
+        <ol>
+        <li><a href="#overview">Overview and requirements</a></li>
+        <li><a href="#thermochemistry">Thermochemistry and sizing</a></li>
+        <li><a href="#injector-sizing">Swirl injector sizing</a></li>
+        <li><a href="#cad-integration">CAD and integration</a></li>
+        <li><a href="#structural-fmea">Structural checks and FMEA</a></li>
+        <li><a href="#dfm-bom">Manufacturing and BOM</a></li>
+        </ol></nav>
+        <h2 id="overview" class="text-color-1">Overview and Requirements</h2>
+        <p>The igniter has to produce a hot torch in a small package that can be built at Purdue's BIDC machine shop. Requirements:</p>
+        <ul>
+        <li>Sustain firing for 1 s.</li>
+        <li>Keep structural integrity and attachment over multiple firings.</li>
+        <li>Be compatible with the test-stand mounting.</li>
+        <li>Be manufacturable at BIDC, with special tooling allowed.</li>
+        </ul>
+        <div class="table-responsive"><table><caption class="u-screen-reader-text">Overview and Requirements</caption>
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+        <tr><td>Propellants</td><td>GOX and Everclear (95 wt% ethanol, 5% water)</td></tr>
+        <tr><td>Thrust</td><td>3.37 lbf (15 N)</td></tr>
+        <tr><td>Mixture ratio (O/F)</td><td>1.01</td></tr>
+        <tr><td>Chamber pressure</td><td>150 psig (164.7 psia)</td></tr>
+        <tr><td>Target chamber temperature</td><td>4000 °F</td></tr>
+        <tr><td>Feed pressures</td><td>400 psig GOX, 220 psig fuel</td></tr>
+        </tbody></table></div>
+
+        <h2 id="thermochemistry" class="text-color-1">Thermochemistry and Sizing</h2>
+        <p>I modeled the propellants in RocketCEA, with the Everclear as a custom fuel card. Sweeping O/F shows chamber temperature and specific impulse both climbing steeply at low O/F and peaking between O/F 1.4 and 2. I picked O/F 1.01 for a chamber temperature near the 4000 °F target.</p>
+        <div class="fig-row">
+        <figure><picture><source srcset="images/purpl/purpl-cea-temp.webp" type="image/webp"><img src="images/purpl/purpl-cea-temp.png" alt="Plot of chamber temperature versus mixture ratio with the selected O/F of 1.01 marked" width="900" height="676" loading="lazy" decoding="async"></picture><figcaption>Chamber temperature vs. O/F.</figcaption></figure>
+        <figure><picture><source srcset="images/purpl/purpl-cea-isp.webp" type="image/webp"><img src="images/purpl/purpl-cea-isp.png" alt="Plot of specific impulse versus mixture ratio with the selected O/F of 1.01 marked" width="900" height="678" loading="lazy" decoding="async"></picture><figcaption>Specific impulse vs. O/F.</figcaption></figure>
+        </div>
+
+        <p>At O/F 1.01 the model gives a characteristic velocity (c*) of 63,504 in/s and an Isp of 189.9 s, assuming 0.9 mixing efficiency and no nozzle expansion. For 3.37 lbf, that sets the flow and geometry:</p>
+        <div class="table-responsive"><table><caption class="u-screen-reader-text">Thermochemistry and Sizing</caption>
+        <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+        <tr><td>Total mass flow</td><td>0.0197 lbm/s</td></tr>
+        <tr><td>GOX flow</td><td>0.00991 lbm/s</td></tr>
+        <tr><td>Fuel flow</td><td>0.00981 lbm/s</td></tr>
+        <tr><td>Throat area / diameter</td><td>0.0197 in² / 0.158 in (program max 0.2 in)</td></tr>
+        <tr><td>Chamber volume</td><td>1.97 in³ at L* = 100 in</td></tr>
+        </tbody></table></div>
+
+        <p>The GOX critical pressure is 311.8 psia, below the 414.7 psia upstream, so the oxidizer flow is choked. Choking decouples the GOX flow from chamber pressure swings. The fuel sees a 70 psi drop (220 to 150 psig) across its injector to keep the flow even.</p>
+        <h2 id="injector-sizing" class="text-color-1">Swirl Injector Sizing</h2>
+        <p>Both propellants go through swirl elements, sized with Bazarov's textbook method in Python. The fuel element is tiny because the liquid is dense and the thrust is low. That is why it needs micro-tooling to make.</p>
+        <div class="table-responsive"><table><caption class="u-screen-reader-text">Swirl Injector Sizing</caption>
+        <thead><tr><th scope="col">Element</th><th scope="col">Dimensions</th></tr></thead>
+        <tbody>
+        <tr><td>Fuel (1 tangential inlet)</td><td>Inlet 0.0197 in dia; nozzle and vortex chamber 0.0345 in dia; nozzle length 0.0517 in; inlet passage 0.0295 in; vortex chamber 0.0148 in; spray angle 50.15°; Re ≈ 7995</td></tr>
+        <tr><td>Oxidizer (4 tangential inlets)</td><td>Inlets 0.04485 in dia each; nozzle and vortex chamber 0.13455 in dia; inlet radial position 0.04485 in</td></tr>
+        </tbody></table></div>
+
+        <p>The oxidizer uses four evenly spaced inlets for mixing. The fuel stays at one inlet because more would be too hard to machine, and its nozzle is recessed to help mixing.</p>
+        <h2 id="cad-integration" class="text-color-1">CAD and Integration</h2>
+        <p>I modeled the igniter in Fusion 360. The chamber and injector plate are 304 stainless steel for temperature and strength, and the manifold is aluminum to save cost. Four bolts hold the manifold to the chamber flange with O-ring seals.</p>
+        <div class="fig-row">
+        <figure><picture><source srcset="images/purpl/purpl-cad-exterior.webp" type="image/webp"><img src="images/purpl/purpl-cad-exterior.png" alt="Fusion 360 render of the assembled T.I.P.S.Y. torch igniter" width="658" height="946" loading="lazy" decoding="async"></picture><figcaption>Assembled igniter.</figcaption></figure>
+        <figure><picture><source srcset="images/purpl/purpl-cad-section.webp" type="image/webp"><img src="images/purpl/purpl-cad-section.png" alt="Section view of the igniter with angled propellant inlets, spark plug and pressure transducer port" width="800" height="1010" loading="lazy" decoding="async"></picture><figcaption>Full section: propellant inlets, spark plug, pressure port.</figcaption></figure>
+        </div>
+        <div class="fig-row">
+        <figure><picture><source srcset="images/purpl/purpl-injector-plate.webp" type="image/webp"><img src="images/purpl/purpl-injector-plate.png" alt="Section through the injector plate showing the four-inlet oxidizer swirl element" width="900" height="675" loading="lazy" decoding="async"></picture><figcaption>Injector plate section with the four-inlet oxidizer element.</figcaption></figure>
+        <figure><picture><source srcset="images/purpl/purpl-chamber-section.webp" type="image/webp"><img src="images/purpl/purpl-chamber-section.png" alt="Axial section showing bolts, manifold, injector plate, chamber and converging throat" width="800" height="905" loading="lazy" decoding="async"></picture><figcaption>Chamber, bolts and converging throat.</figcaption></figure>
+        </div>
+
+        <ul>
+        <li>Fuel and oxidizer inlets: -4 SAE-ORB to -4 37° AN fittings.</li>
+        <li>Pressure transducer port: -2 SAE-ORB to -2 37° AN.</li>
+        <li>Spark plug: ¼-32 UNEF.</li>
+        <li>Fit class: LC3.</li>
+        <li>O-rings: two 3/32 in silicone (2-123) and one 1/16 in silicone (2-012).</li>
+        </ul>
+        <h2 id="structural-fmea" class="text-color-1">Structural Checks and FMEA</h2>
+        <ul>
+        <li><strong>Chamber hoop stress:</strong> 304 stainless has a 30,000 psi yield. The projected stress is 9,389 psi, a safety factor of 3.20.</li>
+        <li><strong>Bolts:</strong> four #10-24 × 5/8 in alloy steel (120,000 psi yield). The 295 lbf load is 73.76 lbf per bolt, giving 4,466 psi on the 0.016513 in² minor-diameter area. The safety factor is 26.9.</li>
+        </ul>
+        <div class="table-responsive"><table><caption class="u-screen-reader-text">Structural Checks and FMEA</caption>
+        <thead><tr><th scope="col">Failure mode</th><th scope="col">Design response</th></tr></thead>
+        <tbody>
+        <tr><td>Main chamber explodes</td><td>Walls sized for the hoop stress with a safety factor of 3.2.</td></tr>
+        <tr><td>Pieces separate</td><td>Bolts sized with a safety factor of 26.9.</td></tr>
+        <tr><td>Uneven fuel flow</td><td>70 psi injector pressure drop (220 to 150 psig).</td></tr>
+        <tr><td>Poor mixing</td><td>Four evenly spaced oxidizer inlets and a recessed nozzle; fuel kept at one inlet for manufacturability.</td></tr>
+        </tbody></table></div>
+
+        <h2 id="dfm-bom" class="text-color-1">Manufacturing and BOM</h2>
+        <p>BIDC can handle holes of 1 mm and up and slots of 1/16 in and up. The swirl elements are smaller, so I specified a 0.0197 in drill and a 0.0300 in end mill for them. The aluminum stock comes free from BIDC.</p>
+        <div class="table-responsive"><table><caption class="u-screen-reader-text">Manufacturing and BOM</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Vendor</th><th scope="col">Cost</th></tr></thead>
+        <tbody>
+        <tr><td>0.0197 in drill</td><td>McMaster</td><td>$12.07</td></tr>
+        <tr><td>2.6 in × 3 in stainless stock</td><td>eBay</td><td>$53.65</td></tr>
+        <tr><td>0.0300 in end mill</td><td>eBay</td><td>$23.50</td></tr>
+        <tr><td>Aluminum stock</td><td>BIDC</td><td>$0.00</td></tr>
+        <tr><td>#10-24 bolts and nuts, 8 pack</td><td>Home Depot</td><td>$1.57</td></tr>
+        <tr><td>2-123 silicone O-rings, 25 pack</td><td>McMaster</td><td>$4.55</td></tr>
+        <tr><td>2-012 silicone O-rings, 25 pack</td><td>McMaster</td><td>$5.42</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td><strong>$100.76</strong></td></tr>
+        </tbody></table></div>
+
+        <p>My other project write-ups are the <a href="vip.html">Purdue VIP aerospace project</a>, the <a href="edf.html">electric ducted fan rotor</a>, the <a href="winnandTKL.html">Winnand TKL keyboard</a> and the <a href="simpit.html">Winnand Simpit</a>.</p>
+
+      </div>
+    </div>
+    </main>
+    <div class="ss-go-top">
+      <a href="#top"><span class="u-screen-reader-text">Back to Top</span>
+        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M6 4h12v2H6zm5 10v6h2v-6h5l-6-6-6 6z"></path></svg>
+      </a>
+    </div>
+  </div>
+  <script defer src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amphibious UAV Propeller - VIP Technical Documentation | Aditya Itnal</title>
+  <meta name="description" content="Weekly technical documentation from the Purdue VIP AERO amphibious drone team: designing a propeller in OpenProp and Fusion 360 and simulating it in Ansys Fluent.">
+  <meta name="author" content="Aditya Itnal">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Amphibious UAV Propeller - VIP Technical Documentation | Aditya Itnal">
+  <meta property="og:description" content="Weekly technical documentation from the Purdue VIP AERO amphibious drone team: designing a propeller in OpenProp and Fusion 360 and simulating it in Ansys Fluent.">
+  <meta property="og:image" content="https://adityaitnal.com/images/vip/vip-14.jpg">
+  <meta property="og:url" content="https://adityaitnal.com/vip">
+  <meta property="og:site_name" content="Aditya Itnal">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://adityaitnal.com/vip">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="site.webmanifest">
+<style>
+.vip-timeline{list-style:none;margin:0 0 4rem;padding:0 0 0 2rem;border-left:2px solid currentColor}
+.vip-timeline>li{position:relative;margin:0 0 1.6rem;padding-left:.4rem}
+.vip-timeline>li::before{content:"";position:absolute;left:calc(-2rem - 6px);top:.6em;width:10px;height:10px;border-radius:50%;background:currentColor}
+.vip-timeline>li>a{font-weight:600}
+.vip-timeline ul{margin:.4rem 0 0 1.2rem;list-style:disc}
+.vip-timeline ul li{margin:0}
+h2[id]{scroll-margin-top:2rem}
+</style>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+</head>
+
+<body id="top" class="winnand-tkl-page">
+<a class="skip-link u-screen-reader-text" href="#main-content">Skip to content</a>
+
+  <div id="page" class="s-pagewrap">
+    <header class="s-header">
+      <div class="row s-header__inner">
+        <div class="s-header__block">
+          <div class="s-header__logo">
+            <a class="logo" href="index.html">
+              <img src="images/logo.svg" alt="Homepage" width="48" height="48">
+            </a>
+          </div>
+          <button type="button" class="s-header__menu-toggle" aria-expanded="false" aria-controls="header-nav"><span>Menu</span></button>
+        </div>
+
+        <nav id="header-nav" class="s-header__nav" aria-label="Primary">
+          <ul class="s-header__menu-links">
+            <li><a href="index.html#intro">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+          </ul>
+
+          <ul class="s-header__social">
+            <li>
+              <a href="https://github.com/winnand" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610-.546-1.387-1.333-1.756-1.333-1.756-1.090-.745.083-.729.083-.729 1.205.084 1.840 1.237 1.840 1.237 1.070 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.300 1.230a11.500 11.500 0 0 1 6 0c2.292-1.552 3.300-1.230 3.300-1.230.653 1.652.242 2.873.118 3.176.770.840 1.235 1.911 1.235 3.221 0 4.610-2.804 5.625-5.475 5.921.430.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .321.216.694.825.576C20.565 22.093 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <span class="u-screen-reader-text">GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/aditya-itnal" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512"><path d="M474.919 0H38.592C17.72 0 0 16.504 0 36.841V475.14C0 495.496 11.629 512 32.492 512h436.327C489.718 512 512 495.496 512 475.14V36.841C512 16.504 495.809 0 474.919 0zM195.043 195.043h68.928v35.136h.755c10.505-18.945 41.541-38.177 79.921-38.177 73.655 0 94.214 39.108 94.214 111.538v135.321h-73.148V316.883c0-32.427-12.947-60.883-43.227-60.883-36.768 0-54.295 24.889-54.295 65.758v117.103h-73.148V195.043zM73.139 438.861h73.148V195.043H73.139v243.818zm82.289-329.148c0 25.258-20.457 45.715-45.715 45.715-25.258 0-45.715-20.457-45.715-45.715 0-25.258 20.457-45.715 45.715-45.715 25.258 0 45.715 20.457 45.715 45.715z"/></svg>
+                <span class="u-screen-reader-text">LinkedIn</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="s-about">
+      <div class="row">
+        <div class="column">
+        <h1 class="s-intro__content-name text-display-1 text-color-1">Amphibious UAV Propeller - VIP Technical Documentation</h1>
+        <p>My weekly technical documentation from the Purdue Vertically Integrated Projects (VIP) AERO amphibious drone team: choosing a team, designing a propeller in OpenProp and Fusion 360, and simulating it in Ansys Fluent.</p>
+
+        <h2 class="text-color-1">Timeline</h2>
+        <ol class="vip-timeline">
+          <li><a href="#week-1">Week 1</a><ul><li>Researched competitions: NASA Blue Skies, AFRL Propulsion Outreach, NASA Student Launch, RASC-AL</li></ul></li>
+          <li><a href="#week-2">Week 2</a><ul><li>Joined the amphibious drone team doing CFD</li><li>Installed Ansys Student and PyFluent; learned rotating-mesh setups</li></ul></li>
+          <li><a href="#week-3">Week 3</a><ul><li>Learned OpenProp in MATLAB</li><li>Built chord/thickness profiles and generated the propeller sections</li></ul></li>
+          <li><a href="#week-4">Week 4</a><ul><li>Fusion 360 script to batch-import the blade sections</li><li>Lofted blade and hub, built and meshed the CFD domain</li></ul></li>
+          <li><a href="#week-5">Week 5</a><ul><li>Fixed a radius-vs-diameter sizing error found in the test print</li><li>Remeshed with face sizing; started the transient Fluent setup</li></ul></li>
+          <li><a href="#week-6">Week 6</a><ul><li>Set up a rotating reference frame and thrust/torque outputs in Fluent</li></ul></li>
+          <li><a href="#week-7">Week 7</a><ul><li>Studied a reference propeller CFD paper</li></ul></li>
+          <li><a href="#week-8">Week 8</a><ul><li>Compared the paper’s mesh and results approach with mine</li></ul></li>
+          <li><a href="#week-9">Week 9</a><ul><li>Rebuilt the geometry to the paper’s dimensions; remeshed and checked skewness</li></ul></li>
+          <li><a href="#week-10">Week 10</a><ul><li>Larger domain and boundary conditions</li><li>Velocity vectors showed interfaces not transferring properly</li></ul></li>
+          <li><a href="#week-11">Week 11</a><ul><li>Worked on the thrust stand and the research poster CFD</li><li>Python/matplotlib thrust and torque plots</li></ul></li>
+          <li><a href="#week-12">Week 12</a><ul><li>Adapted a propeller to the stand, tested it and graphed the data</li><li>Finished the research poster</li></ul></li>
+          <li><a href="#week-13">Week 13</a><ul><li>Changed an inlet to a wall to fix backflow and reran</li><li>~1.6 N thrust, 0.045 N·m torque at 3000 rpm (simulated)</li></ul></li>
+          <li><a href="#week-14">Week 14</a><ul><li>Post-processing: surface LIC, dynamic pressure, streamlines showing the helical wake</li></ul></li>
+          <li><a href="#week-15">Week 15</a><ul><li>Reviewed the CFD setup and moved the inlet from 0.5 m to 1 m</li><li>Tried SpaceClaim/Fusion named selections, went back to Workbench</li></ul></li>
+        </ol>
+
+        <h2 class="text-color-1" id="week-1">Week 1</h2>
+        <p><picture><source srcset="images/vip/vip-01.webp" type="image/webp"><img src="images/vip/vip-01.jpg" alt="The first project I looked at was the NASA Blue Skies competition." width="1400" height="915" loading="lazy" decoding="async"></picture></p>
+        <p>The first project I looked at was the NASA Blue Skies competition. I wanted to decide which team I wanted to join in week 1. For this project, the objective was to solve a problem in aviation. This year’s theme is “Aviation for Infrastructure inspection”, then make a  minute video and then present the idea to a panel of NASA experts.</p>
+        <p><picture><source srcset="images/vip/vip-02.webp" type="image/webp"><img src="images/vip/vip-02.jpg" alt="The next project I researched was the AFRL Propulsion Outreach Project." width="1400" height="734" loading="lazy" decoding="async"></picture></p>
+        <p>The next project I researched was the AFRL Propulsion Outreach Project. This project interested me since I like propulsion projects. This is one of the projects that would be research only, since the application deadline has passed. The objective is to innovate current turbine designs and present the design to AFRL experts.</p>
+        <p><picture><source srcset="images/vip/vip-03.webp" type="image/webp"><img src="images/vip/vip-03.jpg" alt="The third project is a hypersonic aircraft design challenge held by Texas A&amp;M." width="937" height="928" loading="lazy" decoding="async"></picture></p>
+        <p>The third project is a hypersonic aircraft design challenge held by Texas A&amp;M. The objective is to design a hypersonic, Mach 5 plane meeting certain criteria and which carries a payload. The winning team gets to manufacture the plane and test it in a hypersonic wind tunnel. This project interested me since it would build my skills in CFD.</p>
+        <p><picture><source srcset="images/vip/vip-04.webp" type="image/webp"><img src="images/vip/vip-04.jpg" alt="I then looked at the NASA Student Launch competition." width="1397" height="1077" loading="lazy" decoding="async"></picture></p>
+        <p>I then looked at the NASA Student Launch competition. The competition is designing, building, testing, and launching a high power rocket to carry a scientific or engineering payload. This project interested me because I did rocketry in high school for two years with my friends and learned a lot of rocketry concepts while doing it.</p>
+        <p><picture><source srcset="images/vip/vip-05.webp" type="image/webp"><img src="images/vip/vip-05.jpg" alt="The last competition I looked at was the NASA RASC-AL Competition." width="1191" height="877" loading="lazy" decoding="async"></picture></p>
+        <p>The last competition I looked at was the NASA RASC-AL Competition. From the article, the purpose of this is to provide NASA new ideas for a lunar base and lunar exploration. Teams also need to design ways to extract resources and develop volatile and mineral resource transportation networks on the lunar surface.</p>
+        <section class="vip-week">
+<h2 class="text-color-1" id="week-2">Week 2</h2>
+        <p><picture><source srcset="images/vip/vip-06.webp" type="image/webp"><img src="images/vip/vip-06.jpg" alt="Even though I didn’t research this team, I joined the amphibious drone team since it had a great opportunity to improve" width="501" height="1088" loading="lazy" decoding="async"></picture></p>
+        <p>Even though I didn’t research this team, I joined the amphibious drone team since it had a great opportunity to improve my skills in CFD. For this semester, I learned our objective is to make a thrust stand to test the propeller in water and air. As for CFD, I would need to simulate the propeller and see how much thrust it would produce and how to improve it.</p>
+        <p><picture><source srcset="images/vip/vip-07.webp" type="image/webp"><img src="images/vip/vip-07.jpg" alt="The team’s simulation software of choice is Ansys." width="915" height="845" loading="lazy" decoding="async"></picture></p>
+        <p>The team’s simulation software of choice is Ansys. I talked to my team and they use the free student version of the software. I then went to Google where to download it and quickly found the right place to download it. After that, I downloaded it and installed it, which took a few hours.</p>
+        <p><picture><source srcset="images/vip/vip-08.webp" type="image/webp"><img src="images/vip/vip-08.jpg" alt="To run PyFluent, I first needed to download it." width="802" height="604" loading="lazy" decoding="async"></picture></p>
+        <p>To run PyFluent, I first needed to download it. Thankfully, I already had a Python environment in which I could run everything. I used pip to install the package, which worked perfectly and only took a minute or so. After getting PyFluent on my computer, I needed to learn how to use it.</p>
+        <p><picture><source srcset="images/vip/vip-09.webp" type="image/webp"><img src="images/vip/vip-09.jpg" alt="To start learning PyFluent, I used Ansys’ tutorials on their YouTube channel." width="1306" height="744" loading="lazy" decoding="async"></picture></p>
+        <p>To start learning PyFluent, I used Ansys’ tutorials on their YouTube channel. I learned PyFluent uses API’s provided by PyAnsys to do things like making the mesh, setting up the physics, solving the simulation, and post processing the results. This will be useful since I will no longer need to insert the same values that I need for similar simulations.</p>
+        <p><picture><source srcset="images/vip/vip-10.webp" type="image/webp"><img src="images/vip/vip-10.jpg" alt="To simulate the propeller, I need to use a certain type of physics module of Ansys called the rotating mesh." width="1298" height="741" loading="lazy" decoding="async"></picture></p>
+        <p>To simulate the propeller, I need to use a certain type of physics module of Ansys called the rotating mesh. Basically, you make a cylinder around the rotating part aligned with the axis of rotation that is slightly larger than that part. You then remove the cylinder from the external volume and the part from the cylinder. Mesh it as two separate entities and import it into the solver setup.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-3">Week 3</h2>
+        <p><picture><source srcset="images/vip/vip-11.webp" type="image/webp"><img src="images/vip/vip-11.jpg" alt="The first thing I did to design the propeller was learn about OpenProp and how to configure it with code." width="1400" height="870" loading="lazy" decoding="async"></picture></p>
+        <p>The first thing I did to design the propeller was learn about OpenProp and how to configure it with code. I learned that you can configure width vs diameter, thickness vs diameter, and other configuration points like rpm, fluid density, number of blades, hub diameter, and desired thrust. I also learned how to export the curves and import them into Solidworks.</p>
+        <p><picture><source srcset="images/vip/vip-12.webp" type="image/webp"><img src="images/vip/vip-12.jpg" alt="Once I figured out how to use Open Prop, I designed thickness and chord profiles in Excel." width="1400" height="645" loading="lazy" decoding="async"></picture></p>
+        <p>Once I figured out how to use Open Prop, I designed thickness and chord profiles in Excel. I used the graphs to visualize both the thickness profiles and chord vs diameter profiles and change around the points. Then, with the tables for both profiles, I used a concatenate command to concatenate the values so I could get them into MATLAB.</p>
+        <p><picture><source srcset="images/vip/vip-13.webp" type="image/webp"><img src="images/vip/vip-13.jpg" alt="Once I had the correct profiles, I had to paste them into the code." width="1217" height="709" loading="lazy" decoding="async"></picture></p>
+        <p>Once I had the correct profiles, I had to paste them into the code. That basically changed the default values and made it so I didn’t have to paste in each value. I also changed some other defaults like rpm, fluid density, number of blades, hub diameter, and desired thrust. After that, I had to run OpenProp to get the propeller design.</p>
+        <p><picture><source srcset="images/vip/vip-14.webp" type="image/webp"><img src="images/vip/vip-14.jpg" alt="Once I had all the data inputted into the code of OpenProp, I ran the software and it generated the propeller." width="705" height="566" loading="lazy" decoding="async"></picture></p>
+        <p>Once I had all the data inputted into the code of OpenProp, I ran the software and it generated the propeller. The software also exported cross sections of one blade into a bunch of .csv files which I could import into Fusion. The software also made representations of the cross sections so I could inspect them for any weird defects.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-4">Week 4</h2>
+        <p><picture><source srcset="images/vip/vip-15.webp" type="image/webp"><img src="images/vip/vip-15.jpg" alt="Once I had the .csv files, I needed some way to import them into Fusion." width="1040" height="849" loading="lazy" decoding="async"></picture></p>
+        <p>Once I had the .csv files, I needed some way to import them into Fusion. I found an add in online that imports a .csv one file at a time, but I knew that would take a long time to import all 20 files. So, I modified the Python script with the help of AI and made it so that you select a folder instead and it imports all the .csv’s inside that.</p>
+        <p><picture><source srcset="images/vip/vip-16.webp" type="image/webp"><img src="images/vip/vip-16.jpg" alt="After I made the script, I used it to import all the cross sections into Fusion." width="1400" height="683" loading="lazy" decoding="async"></picture></p>
+        <p>After I made the script, I used it to import all the cross sections into Fusion. Even with just the cross sections it was already starting to look like a propeller. Once I had all the cross section sketches imported into Fusion, I lofted them together to create a propeller blade.</p>
+        <p><picture><source srcset="images/vip/vip-17.webp" type="image/webp"><img src="images/vip/vip-17.jpg" alt="Once I had the blade complete, I made the hub with dimensions from the motor that we are using." width="1400" height="882" loading="lazy" decoding="async"></picture></p>
+        <p>Once I had the blade complete, I made the hub with dimensions from the motor that we are using. I made a circular pattern of the blades and created fillets for more aerodynamics and to add strength to the blades. I then assigned black polycarbonate as the material and rendered it.</p>
+        <p><img src="images/vip/vip-18.jpg" alt="Now that the propeller was done, I had to make the domain for CFD." width="1400" height="879" loading="lazy" decoding="async"></p>
+        <p>Now that the propeller was done, I had to make the domain for CFD. I sized the cylindrical region near the propeller based on a guide I saw online and cut the propeller out of that. I then created the external cylindrical domain and finally cut out the rotating region from it.</p>
+        <p><picture><source srcset="images/vip/vip-19.webp" type="image/webp"><img src="images/vip/vip-19.jpg" alt="To get a mesh from the domain, I exported the domain as a .stp and put it into Ansys." width="1400" height="733" loading="lazy" decoding="async"></picture></p>
+        <p>To get a mesh from the domain, I exported the domain as a .stp and put it into Ansys. I named the surfaces in Design Modeler and used that to make the mesh in Mechanical. I made sure to add inflation layers on the propeller, and make sure the mesh wasn’t too heavy, but also had enough detail in the rotating and wake regions.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-5">Week 5</h2>
+        <p><picture><source srcset="images/vip/vip-20.webp" type="image/webp"><img src="images/vip/vip-20.jpg" alt="When Eren printed out my propeller, it turns out that I made a dimensioning error." width="1400" height="932" loading="lazy" decoding="async"></picture></p>
+        <p>When Eren printed out my propeller, it turns out that I made a dimensioning error. I thought the diameter of the propeller was 5 in., while it was the radius that was 5 in. Realizing that error, I scaled each blade by 2 and ensured that they were in the right position. I then verified again that the dimensions were correct using the inspect tool.</p>
+        <p><picture><source srcset="images/vip/vip-21.webp" type="image/webp"><img src="images/vip/vip-21.jpg" alt="Once the propeller was sized correctly, I updated the model in the CFD Domain to the correct one." width="1152" height="862" loading="lazy" decoding="async"></picture></p>
+        <p>Once the propeller was sized correctly, I updated the model in the CFD Domain to the correct one. I then had to change the dimension of the rotating region to be doubled in both dimensions, since I also had to increase the size of the hub. I then exported it as a .step for meshing in Ansys.</p>
+        <p><picture><source srcset="images/vip/vip-22.webp" type="image/webp"><img src="images/vip/vip-22.jpg" alt="Now that I had the updated geometry in Ansys, I needed to mesh it again." width="1213" height="646" loading="lazy" decoding="async"></picture></p>
+        <p>Now that I had the updated geometry in Ansys, I needed to mesh it again. On top of the inflation layers from the last time I did the meshing, I changed around the sizing of the bodies and faces in the mesh to get good detail in the rotating region and around the propeller, but keep the cell count down for lower compute times.</p>
+        <p><picture><source srcset="images/vip/vip-23.webp" type="image/webp"><img src="images/vip/vip-23.jpg" alt="In my new mesh, I wanted to get the cell count lower so that the computation wouldn’t take so long." width="1081" height="808" loading="lazy" decoding="async"></picture></p>
+        <p>In my new mesh, I wanted to get the cell count lower so that the computation wouldn’t take so long. To do that, I used more face sizing on the interface and on the propeller to change around the element size on those areas. Increasing the size had the effect of reducing the cell count from 800,000 to around 600,000.</p>
+        <p><picture><source srcset="images/vip/vip-24.webp" type="image/webp"><img src="images/vip/vip-24.jpg" alt="The last thing I did in week 5 was start the setup of the case in Fluent." width="855" height="921" loading="lazy" decoding="async"></picture></p>
+        <p>The last thing I did in week 5 was start the setup of the case in Fluent. For the case, I made it transient so I could implement mesh motion and have a little more accuracy. I set the inlet to pressure inlet and the outlet to pressure outlet to simulate the propeller in still air.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-6">Week 6</h2>
+        <p><picture><source srcset="images/vip/vip-25.webp" type="image/webp"><img src="images/vip/vip-25.jpg" alt="Once I had the Fluent case loaded up, I first modified the boundary conditions." width="1246" height="934" loading="lazy" decoding="async"></picture></p>
+        <p>Once I had the Fluent case loaded up, I first modified the boundary conditions. I realized that the way I had it set up was more like flow through a large pipe, while I wanted flow in open air. So, I set the walls to be outlets, making the case represent the propeller spinning in open air.</p>
+        <p><picture><source srcset="images/vip/vip-26.webp" type="image/webp"><img src="images/vip/vip-26.jpg" alt="To make the propeller spin, I made the reference frame rotate instead of being static." width="840" height="698" loading="lazy" decoding="async"></picture></p>
+        <p>To make the propeller spin, I made the reference frame rotate instead of being static. I set the rpm to an input parameter, which was 523 rad / sec, or 5000 rpm. I also decided to run the CFD in steady state mode instead of transient so the solve time was lower, then change to transient to get better accuracy.</p>
+        <p><picture><source srcset="images/vip/vip-27.webp" type="image/webp"><img src="images/vip/vip-27.jpg" alt="The most important output parameter is the thrust." width="661" height="767" loading="lazy" decoding="async"></picture></p>
+        <p>The most important output parameter is the thrust. To calculate it, I made a force report on the propeller surface and plotted it and wrote it to a file. Another important report is the torque. To do this, I used a similar process, selecting “Moment” and set the axis to the z axis.</p>
+        <p><picture><source srcset="images/vip/vip-28.webp" type="image/webp"><img src="images/vip/vip-28.jpg" alt="All 3 parameters showed up in Ansys Workbench when I clicked on the parameters box." width="647" height="354" loading="lazy" decoding="async"></picture></p>
+        <p>All 3 parameters showed up in Ansys Workbench when I clicked on the parameters box. This is helpful since we can quickly change the rotational velocity and run the simulation by updating the output parameters. That will update the thrust and torque values for that rpm. Based on that, we can figure out the most efficient and highest thrust producing rpm for the prop.</p>
+        <p><picture><source srcset="images/vip/vip-29.webp" type="image/webp"><img src="images/vip/vip-29.jpg" alt="To run the solution, I figured out a way to use the GPU for solving instead of the CPU." width="1400" height="722" loading="lazy" decoding="async"></picture></p>
+        <p>To run the solution, I figured out a way to use the GPU for solving instead of the CPU. That reduced the solution time by an order of magnitude. Based on the plots, the propeller was producing around 2N of thrust, or 200g. That is bad, because 10in propellers usually generate twice that amount of thrust at the same RPM.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-7">Week 7</h2>
+        <p><picture><source srcset="images/vip/vip-30.webp" type="image/webp"><img src="images/vip/vip-30.jpg" alt="In the introduction, I learned what the simulation depends on to be accurate." width="819" height="883" loading="lazy" decoding="async"></picture></p>
+        <p>To start off week 7, I didn’t have access to my main laptop, so I had to find other things to do than CFD on Fluent. I started reading literature, and this particular paper was on simulating propellers with CFD. It was called “Development of a CFD model for propeller simulation” by Stajuda et. al.</p>
+        <p><picture><source srcset="images/vip/vip-31.webp" type="image/webp"><img src="images/vip/vip-31.jpg" alt="In the introduction, I learned what the simulation depends on to be accurate." width="826" height="698" loading="lazy" decoding="async"></picture></p>
+        <p>In the introduction, I learned what the simulation depends on to be accurate. Specifically,  it depends on “computational domain sizing, mesh size and quality as well chosen solution type (steady state or transient)” and the type of equations solved for the solution. The paper aims to explain how they affect the solution.</p>
+        <p><picture><source srcset="images/vip/vip-32.webp" type="image/webp"><img src="images/vip/vip-32.jpg" alt="The approach they used in the paper was similar to my own." width="705" height="719" loading="lazy" decoding="async"></picture></p>
+        <p>The approach they used in the paper was similar to my own. We both are using a Moving Reference Frame (MRF) instead of Mesh Motion since that is the only type available to a steady state simulation. That is because a moving mesh requires time stepping, which only happens in a transient simulation.</p>
+        <p><picture><source srcset="images/vip/vip-32.webp" type="image/webp"><img src="images/vip/vip-32.jpg" alt="Until this point, everything that I had done agreed with the authors’ approach to their solution design." width="705" height="719" loading="lazy" decoding="async"></picture></p>
+        <p>Until this point, everything that I had done agreed with the authors’ approach to their solution design. However, my computational domain was different to theirs. They used a much larger rotating and external domain than I did. This mistake may have been the cause of the inaccuracies that I saw in the previous week’s simulation work.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-8">Week 8</h2>
+        <p><picture><source srcset="images/vip/vip-33.webp" type="image/webp"><img src="images/vip/vip-33.jpg" alt="Moving on to the mesh, I saw they had a lot more refinement than I was able to achieve." width="652" height="299" loading="lazy" decoding="async"></picture></p>
+        <p>Moving on to the mesh, I saw they had a lot more refinement than I was able to achieve. The only part I was confused about was the y+ value. Doing further research, I learned that was a metric on how fine the mesh was to the surface, which determines how well it captures the boundary layer effects.</p>
+        <p><picture><source srcset="images/vip/vip-34.webp" type="image/webp"><img src="images/vip/vip-34.jpg" alt="Looking at the mesh clip the authors provided and their description of their setup, I learned that they used bodies of i" width="566" height="280" loading="lazy" decoding="async"></picture></p>
+        <p>Looking at the mesh clip the authors provided and their description of their setup, I learned that they used bodies of influence to create the denser and hexahedral elements next to the propeller. After all their sizing rules, the mesh came out to be around 8 million nodes, easily an order of magnitude more than what the educational license gives us.</p>
+        <p><picture><source srcset="images/vip/vip-35.webp" type="image/webp"><img src="images/vip/vip-35.jpg" alt="This chart shows the main results of their work: how the height of the rotating domain changes the results." width="750" height="428" loading="lazy" decoding="async"></picture></p>
+        <p>This chart shows the main results of their work: how the height of the rotating domain changes the results. This chart shows that a large height of 4 chords overpredicts the thrust the propeller produced by up to 10% of the experimental data. For my application, my disk was a lot larger than 4BC, so I need to change the domain for the next run.</p>
+        <p><picture><source srcset="images/vip/vip-36.webp" type="image/webp"><img src="images/vip/vip-36.jpg" alt="In the conclusion section, they discussed why the sizing of the rotating region influenced results so much." width="937" height="685" loading="lazy" decoding="async"></picture></p>
+        <p>In the conclusion section, they discussed why the sizing of the rotating region influenced results so much. What it boiled down to was that the interface between the rotating region and domain was lossy, so the closer it was to the propeller, the more lossy it became. This led to the larger disks overpredicting thrust and power numbers.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-9">Week 9</h2>
+        <p><picture><source srcset="images/vip/vip-37.webp" type="image/webp"><img src="images/vip/vip-37.jpg" alt="Based on the dimensions from the paper I read, I modified the domain to be a lot larger than it previously was." width="397" height="673" loading="lazy" decoding="async"></picture></p>
+        <p>Based on the dimensions from the paper I read, I modified the domain to be a lot larger than it previously was. I made it so that the height was 10 times the diameter of the propeller, and the diameter of the domain as 5 times the diameter of the propeller.</p>
+        <p><picture><source srcset="images/vip/vip-38.webp" type="image/webp"><img src="images/vip/vip-38.jpg" alt="The new cylinder that I added was to be the body of influence." width="385" height="350" loading="lazy" decoding="async"></picture></p>
+        <p>The new cylinder that I added was to be the body of influence. I didn’t use any particular formula or method to size and position the cylinder. I wanted to make sure that the air portion of the mesh was sufficiently detailed so that the propeller wake would be properly resolved. After that, I exported the domain as a step file.</p>
+        <p><picture><source srcset="images/vip/vip-39.webp" type="image/webp"><img src="images/vip/vip-39.jpg" alt="Once I got the geometry in the mesher, I made the body of influence sizing." width="1183" height="957" loading="lazy" decoding="async"></picture></p>
+        <p>As the geometry was slightly different from the last time I did it, I had to recreate the selection sets. I made the inlet, outlet, walls, propeller, and interface the same as last time. Since I added the new body of influence, I made a named selection for it too, so I could add it to Ansys Mechanical later.</p>
+        <p><picture><source srcset="images/vip/vip-40.webp" type="image/webp"><img src="images/vip/vip-40.jpg" alt="Once I got the geometry in the mesher, I made the body of influence sizing." width="374" height="152" loading="lazy" decoding="async"></picture></p>
+        <p>Once I got the geometry in the mesher, I made the body of influence sizing. I made it so that the sizing in the body of influence was smaller than the rest of the air portion of the domain. This makes it so that the rest of the domain doesn’t have unnecessary detail, and the wake region has more resolution.</p>
+        <p><picture><source srcset="images/vip/vip-41.webp" type="image/webp"><img src="images/vip/vip-41.jpg" alt="Skewness is the measure of how tilted a mesh element is." width="1400" height="477" loading="lazy" decoding="async"></picture></p>
+        <p>Skewness is the measure of how tilted a mesh element is. Higher skewness values are bad and indicate a degenerate or malformed mesh, so I wanted to make sure my mesh had low skewness. I made the target skewness 0.7, and looking at the graph, most of the cells were below that.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-10">Week 10</h2>
+        <p><picture><source srcset="images/vip/vip-42.webp" type="image/webp"><img src="images/vip/vip-42.jpg" alt="The new updated mesh is a lot larger in dimensions, so any upstream effects from the propeller upon the inlet will be di" width="1400" height="892" loading="lazy" decoding="async"></picture></p>
+        <p>The new updated mesh is a lot larger in dimensions, so any upstream effects from the propeller upon the inlet will be diminished. There is increased detail on the rotating region for maximum accuracy in that region. The wake from the propeller also has more detail compared to before.</p>
+        <p><picture><source srcset="images/vip/vip-43.webp" type="image/webp"><img src="images/vip/vip-43.jpg" alt="With the mesh loaded into Fluent, I made the boundary conditions." width="353" height="367" loading="lazy" decoding="async"></picture></p>
+        <p>With the mesh loaded into Fluent, I made the boundary conditions. From the last time I did the conditions, the id’s changed, so I had to redo them for this time. I didn’t have to do any hacks to make the inlet a far field since the domain was larger and would theoretically work perfectly.</p>
+        <p><picture><source srcset="images/vip/vip-44.webp" type="image/webp"><img src="images/vip/vip-44.jpg" alt="This is the velocity vector plot on the propeller surface." width="892" height="436" loading="lazy" decoding="async"></picture></p>
+        <p>This is the velocity vector plot on the propeller surface. I noticed that they were pointed in the opposite direction to what it should be. That meant that I flipped the direction of the rotation axis, so I changed it in the frame of motion dialogue and reran the simulation.</p>
+        <p><picture><source srcset="images/vip/vip-45.webp" type="image/webp"><img src="images/vip/vip-45.jpg" alt="The new velocity plots showed me that the interfaces weren’t working properly." width="1222" height="767" loading="lazy" decoding="async"></picture></p>
+        <p>The new velocity plots showed me that the interfaces weren’t working properly. The vectors for the interfaces didn’t share the same vectors, which told me that they weren’t transferring their velocities properly. In the following weeks, I would need to fix it to get a proper simulation.</p>
+        <p><picture><source srcset="images/vip/vip-46.webp" type="image/webp"><img src="images/vip/vip-46.jpg" alt="The image above is the test stand for the propeller." width="940" height="1253" loading="lazy" decoding="async"></picture></p>
+        <p>The image above is the test stand for the propeller. We had it from the previous semester, but needed to put holes into the extrusions so the lever arm could pivot. After we did a consult in Bechtel to drill the holes with the mill, we assembled the stand and attached the electronics.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-11">Week 11</h2>
+        <p><picture><source srcset="images/vip/vip-47.webp" type="image/webp"><img src="images/vip/vip-47.jpg" alt="The picture is the thrust stand we were fixing in BIDC." width="798" height="1064" loading="lazy" decoding="async"></picture></p>
+        <p>The picture is the thrust stand we were fixing in BIDC. We were fixing the wiring because the circuit had erratic behavior: the motor worked some times and didn’t at other times. Once the wiring was fixed, we wanted to test the propeller, so me and Eren used a Dremel to shave down the propeller so that its hole would fit on the motor.</p>
+        <p><picture><source srcset="images/vip/vip-48.webp" type="image/webp"><img src="images/vip/vip-48.jpg" alt="One part of the research poster was the CFD on the propeller." width="419" height="264" loading="lazy" decoding="async"></picture></p>
+        <p>One part of the research poster was the CFD on the propeller. The picture above was the mesh parameters I retrieved from the simulation. We wanted the data on the poster so that other people doing similar projects and simulations could better replicate our results.</p>
+        <p><picture><source srcset="images/vip/vip-49.webp" type="image/webp"><img src="images/vip/vip-49.jpg" alt="The picture above is my python code to make matplotlib graphs for thrust vs." width="1227" height="848" loading="lazy" decoding="async"></picture></p>
+        <p>The picture above is my python code to make matplotlib graphs for thrust vs. iteration and torque vs. iteration graphs. The script takes a path to the .out files from Ansys Fluent and reads it as a csv. It splits the columns into iterations and thrust and graphs them using matplotlib.</p>
+        <p><picture><source srcset="images/vip/vip-50.webp" type="image/webp"><img src="images/vip/vip-50.jpg" alt="Above is the Thrust vs." width="800" height="500" loading="lazy" decoding="async"></picture></p>
+        <p>Above is the Thrust vs. Iteration graph that the python script generated by the python file. From analyzing the graph, we see that the simulation ran around 1050 iterations, likely because I stopped and restarted it. We also can also see that once the simulation stabilizes, the thrust is around 1.6 Newtons.</p>
+        <p><picture><source srcset="images/vip/vip-51.webp" type="image/webp"><img src="images/vip/vip-51.jpg" alt="Above is the Torque vs." width="800" height="500" loading="lazy" decoding="async"></picture></p>
+        <p>Above is the Torque vs. Iteration graph. It has the general shape of the thrust graph, which shows that torque is positively dependent on thrust. The higher the thrust, the higher the torque. That is good since it is an indicator that the simulation is accurate. Additionally, we can see that the motor feels a torque of 0.045 Nm at 3000 rpm.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-12">Week 12</h2>
+        <p><picture><source srcset="images/vip/vip-52.webp" type="image/webp"><img src="images/vip/vip-52.jpg" alt="This is the propeller I had to modify to fit onto the motor shaft." width="892" height="853" loading="lazy" decoding="async"></picture></p>
+        <p>This is the propeller I had to modify to fit onto the motor shaft. It was an old print from a previous semester, so old that the 3d print  lab TA’s were confused as to how we had a print with a resin that they didn’t stock. I used a Dremel and a burr bit to shave down the top and bottom faces, and the bore, to make it fit the motor shaft.</p>
+        <p><picture><source srcset="images/vip/vip-53.webp" type="image/webp"><img src="images/vip/vip-53.jpg" alt="In this picture, we are testing our propeller to get data for the research poster presentation." width="1085" height="1447" loading="lazy" decoding="async"></picture></p>
+        <p>In this picture, we are testing our propeller to get data for the research poster presentation. My job was to integrate the propeller onto the stand. I’d shortened the height of the propeller so that it would fit on the motor, but the nut still didn’t go on. To fix that, I padded the shaft with electrical tape and made sure the propeller wouldn’t fly off while spinning.</p>
+        <p><picture><source srcset="images/vip/vip-54.webp" type="image/webp"><img src="images/vip/vip-54.jpg" alt="Above is the graph that we generated with the data logging Jupyter notebook." width="1352" height="838" loading="lazy" decoding="async"></picture></p>
+        <p>Above is the graph that we generated with the data logging Jupyter notebook. It plots motor throttle percent and thrust with relation to time. From 20% throttle to 30% throttle, the thrust increases. When the throttle and rpm’s increased past that, the propeller started producing less thrust. This could be an error in the code, or the propeller having an inefficient design.</p>
+        <p><picture><source srcset="images/vip/vip-55.webp" type="image/webp"><img src="images/vip/vip-55.jpg" alt="Above is my section of the research poster." width="387" height="462" loading="lazy" decoding="async"></picture></p>
+        <p>Above is my section of the research poster. When we are presenting our poster, I will be answering questions and explaining this part of the poster. During our out of class meeting, I rehearsed this part of the presentation so that I would know what to talk about when presenting.</p>
+        <p><picture><source srcset="images/vip/vip-56.webp" type="image/webp"><img src="images/vip/vip-56.jpg" alt="This is the completed research poster." width="1260" height="949" loading="lazy" decoding="async"></picture></p>
+        <p>This is the completed research poster. I helped create my section, CFD, and helped edit and format the other team members’ sections. In our out of class meeting, we rehearsed our sections in order, from introduction, to CFD, Test Stand manufacturing and electronics, to the results and finally, conclusions. We also discussed how we would explain how the simulated propeller shattered, so we had to use an old design in testing.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-13">Week 13</h2>
+        <p><picture><source srcset="images/vip/vip-57.webp" type="image/webp"><img src="images/vip/vip-57.jpg" alt="For the following two weeks, I’m redoing the simulation so I get the most updated data on my computer, which is back fro" width="909" height="582" loading="lazy" decoding="async"></picture></p>
+        <p>For the following two weeks, I’m redoing the simulation so I get the most updated data on my computer, which is back from being fixed. I learned that I needed to change the fluid density to ideal-gas, which is more accurate than the previous method of constant. The ideal gas law changes the density based on temperature, compared to leaving the density constant.</p>
+        <p><picture><source srcset="images/vip/vip-58.webp" type="image/webp"><img src="images/vip/vip-58.jpg" alt="I also changed the “wall_ext” face to wall instead of an inlet since there was backflow occurring when it was an inlet," width="501" height="318" loading="lazy" decoding="async"></picture></p>
+        <p>I also changed the “wall_ext” face to wall instead of an inlet since there was backflow occurring when it was an inlet, which meant that fluid was exiting instead of entering at some parts. It also caused backflow to occur at the outlet, which meant that fluid was entering some parts when it should have been leaving. This change fixed both issues when I ran the simulation.</p>
+        <p><picture><source srcset="images/vip/vip-59.webp" type="image/webp"><img src="images/vip/vip-59.jpg" alt="Above is the residuals graph." width="800" height="500" loading="lazy" decoding="async"></picture></p>
+        <p>Once again, I used the Python script to make a matplotlib graph of the Thrust vs. Iteration.  From analyzing the graph, we see that the simulation ran around 2500 iterations, since I ran it till the residuals converged below 1e-5. We also can also see that once the simulation stabilizes, the thrust is around 1.6 Newtons.</p>
+        <p><picture><source srcset="images/vip/vip-60.webp" type="image/webp"><img src="images/vip/vip-60.jpg" alt="Above is the residuals graph." width="800" height="500" loading="lazy" decoding="async"></picture></p>
+        <p>Above is the Torque vs. Iteration graph generated by the python script. It has the general shape of the thrust graph, which shows that torque is positively dependent on thrust. The higher the thrust, the higher the torque. That is good since it is an indicator that the simulation is accurate. Additionally, we can see that the motor feels a torque of 0.045 Nm at 3000 rpm.</p>
+        <p><picture><source srcset="images/vip/vip-61.webp" type="image/webp"><img src="images/vip/vip-61.jpg" alt="Above is the residuals graph." width="499" height="564" loading="lazy" decoding="async"></picture></p>
+        <p>Above is the residuals graph. This shows the residuals of several variables related to the simulation. I stopped here since the residuals had went down to a low enough level. The residuals show how much the simulation changed from one iteration to the next, so the lower the residual, the less the flow field changed between the 2 iterations.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-14">Week 14</h2>
+        <p><picture><source srcset="images/vip/vip-62.webp" type="image/webp"><img src="images/vip/vip-62.jpg" alt="This is the configuration panel for a surface LIC, a visualization tool for a velocity field." width="425" height="896" loading="lazy" decoding="async"></picture></p>
+        <p>This is the configuration panel for a surface LIC, a visualization tool for a velocity field. For this, I created a plane in the XY axis, “plane-6”, which gave me a surface upon which I could display the line integral convolution (LIC). I also changed the color map, but didn’t show that.</p>
+        <p><picture><source srcset="images/vip/vip-63.webp" type="image/webp"><img src="images/vip/vip-63.jpg" alt="This is the surface LIC plot generated by Ansys Fluent." width="668" height="597" loading="lazy" decoding="async"></picture></p>
+        <p>This is the surface LIC plot generated by Ansys Fluent. It shows the wake region behind the propeller. It also shows the flow above the propeller as slower than the velocity of the region below the propeller. It also shows some vorticity below the propeller in the wake region, which could be the blade tip vortices shedding downwards.</p>
+        <p><picture><source srcset="images/vip/vip-64.webp" type="image/webp"><img src="images/vip/vip-64.jpg" alt="The second image will be of the dynamic pressure on the XY plane (plane-6)." width="555" height="480" loading="lazy" decoding="async"></picture></p>
+        <p>The second image will be of the dynamic pressure on the XY plane (plane-6). I chose dynamic pressure because it better showed the wake field compared to static pressure. In the next picture, “Draw Mesh” had been turned on, with the prop surface displayed. I also changed the color map from the default.</p>
+        <p><picture><source srcset="images/vip/vip-65.webp" type="image/webp"><img src="images/vip/vip-65.jpg" alt="This is the Dynamic pressure plot of the flow field around the propeller, with the propeller shown." width="1380" height="595" loading="lazy" decoding="async"></picture></p>
+        <p>This is the Dynamic pressure plot of the flow field around the propeller, with the propeller shown. I took the image at an off angle so that I could differentiate the 3d propeller from the 2d flow field visualization. The image is small, so you can’t see that the dynamic pressure is higher below the propeller, which is how it produces thrust.</p>
+        <p><picture><source srcset="images/vip/vip-66.webp" type="image/webp"><img src="images/vip/vip-66.jpg" alt="This is an image of the streamlines from the propeller." width="476" height="590" loading="lazy" decoding="async"></picture></p>
+        <p>This is an image of the streamlines from the propeller. They are colored by the path line ID, so that each line has a unique and contrasting color, so it is easier to see. It shows the large amount of swirl in the rotating region, and the helix like pattern below in the wake.</p>
+</section>
+<section class="vip-week">
+<h2 class="text-color-1" id="week-15">Week 15</h2>
+        <p><picture><source srcset="images/vip/vip-67.webp" type="image/webp"><img src="images/vip/vip-67.jpg" alt="I wanted to make sure that the CFD results I was getting were accurate, so I pasted in the console output from the mesh" width="813" height="663" loading="lazy" decoding="async"></picture></p>
+        <p>I wanted to make sure that the CFD results I was getting were accurate, so I pasted in the console output from the mesh check and case setup into Google Gemini. Based on that, the LLM gave me these suggestions to fix my CFD. I also wanted to try running the CFD case without Ansys Workbench in the way, since it is a large bottleneck and causes issues. It also shouldn’t be necessary since each program it runs is its own separate program which can output files, which I can import into the next successive program.</p>
+        <p><picture><source srcset="images/vip/vip-68.webp" type="image/webp"><img src="images/vip/vip-68.jpg" alt="One of the things Gemini recommended was increasing the distance from the inlet." width="888" height="977" loading="lazy" decoding="async"></picture></p>
+        <p>One of the things Gemini recommended was increasing the distance from the inlet. Before, it was 500 mm, or 0.5 m, so I changed it to 1 m, which is similar to what it said. I did this first since all the other steps in the CFD pipeline depend on it.</p>
+        <p><picture><source srcset="images/vip/vip-69.webp" type="image/webp"><img src="images/vip/vip-69.jpg" alt="This is the new geometry in Ansys Space Claim." width="970" height="1040" loading="lazy" decoding="async"></picture></p>
+        <p>This is the new geometry in Ansys Space Claim. Just as before, I made the named selections for the propeller, inlet, outlet, wall, inner interface, and outer interface. I left the bodies as their previous names, since they are self-explanatory. From that, I saved it as a Space Claim geometry (.scdocx) file.</p>
+        <p><picture><source srcset="images/vip/vip-70.webp" type="image/webp"><img src="images/vip/vip-70.jpg" alt="The import from Space Claim to Fluent didn’t work, probably because of modifications I made to my Ansys installation." width="1400" height="988" loading="lazy" decoding="async"></picture></p>
+        <p>The import from Space Claim to Fluent didn’t work. Because of this, I had to try making the named selections in Fusion using Ansys’s “Named Selection” tool. This also didn’t work, so I just had to do it the regular way, through Workbench.</p>
+        <p><picture><source srcset="images/vip/vip-71.webp" type="image/webp"><img src="images/vip/vip-71.jpg" alt="Since I had to go back to Workbench, I redid the selections as seen above." width="1327" height="974" loading="lazy" decoding="async"></picture></p>
+        <p>Since I had to go back to Workbench, I redid the selections as seen above. Just as how I did it previously, I made the named selections for the propeller, inlet, outlet, wall, inner interface, and outer interface. I left the bodies as their previous names, since they are self-explanatory. I then saved it and updated the Workbench project.</p>
+</section>
+        <p>My other build journals are the <a href="edf.html">electric ducted fan rotor</a>, the <a href="winnandTKL.html">Winnand TKL keyboard</a> and the <a href="simpit.html">Winnand Simpit</a>.</p>
+      </div>
+    </div>
+    </main>
+    <div class="ss-go-top">
+      <a href="#top"><span class="u-screen-reader-text">Back to Top</span>
+        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M6 4h12v2H6zm5 10v6h2v-6h5l-6-6-6 6z"></path></svg>
+      </a>
+    </div>
+  </div>
+  <script defer src="js/main.js"></script>
+</body>
+
+</html>
